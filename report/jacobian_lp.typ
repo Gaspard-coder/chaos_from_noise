@@ -190,6 +190,13 @@ If reduction of ⁠S⁠ is rapid, a smaller value can be used, bringing the algo
 
 *Choice of damping parameter*: #highlight[see wikipedia page as well].
 
+=== Python implementation
+- Initialization question:
+  - screening and polishing #highlight[Rely on minimizing the SSE]
+- QR decomposition to prevent float issues
+- Question of sampling rate: orbit-consistent approach
+- Spread of the $lambda$ to measure the stability of the estimation. #highlight[Rely on minizing the SSE]
+
 === Methods to select the Lyapunov Exponent
 - *Minimizing the reconstruction error*
   1. Proceed to a grid search
@@ -200,11 +207,37 @@ If reduction of ⁠S⁠ is rapid, a smaller value can be used, bringing the algo
   - *Raw in-sample error always favors maximum complexity*: Because a feed-forward neural network is a universal approximator, adding more inputs ($m$) and hidden units ($q$) almost always reduces the in-sample fit error. Minimizing raw error would just pick $(L_max, m_max, q_max)$ every time, bringing back the redundant variables and overfitting problem.
   - *Accurate values do not guarantee accurate derivatives*: Lyapunov exponents are computed from the Jacobian matrix (partial derivatives of $hat(f)$), not from the predicted values $hat(x_t)$ themselves. A high-complexity network can achieve near-zero reconstruction error by wiggling rapidly to fit the noise $epsilon_t$, which ruins the derivative estimates. As Gençay & Dechert explicitly warn, no matter how good the fit is on the data, an $m$-dimensional fitted function still produces $m$ derivatives and $m - n$ spurious exponents.
 
+#rslt[
+  Focusing only on minizing the SSE is not enough to decide the Lyapunov Exponent
+]
+
 - *Penalizing error approach*
   1. Same process as the minimizing SSE but adding the Schwarz Information Criterion (SIC) as the selection criteria
 
   Problems:
   - SIC tends to eliminate medium and high-complex chaotic dynamics, meaning for use that the first components of the EMD will be largely underestimated.
+
+#rslt[
+  Trying to weight the SSE estimation leads to loosing the signal dynamic
+]
+
+- *Hyperparameters approach*
+  1. Generate chaotic and non chaotic signals with known lyapunov exponent values (lorenz,rossler,henon,logistic,sawtooth,linear,sinusoid)
+  2. Run a grid search with a ceiling $(L_max,m_max,q_max)$
+  3. Keep the $(L_("best"),m_("best"),q_("best"))$ combination that minize the error $r_lambda = |lambda_("th") - hat(lambda)|$ for all the reference signals
+  4. Apply this best configuration to every signal we want
+
+  Problems: This approach fails because $(L, m, q)$ are not universal hyperparameters of the estimator—they are physical and statistical properties of each individual time series. Freezing a single $(L_("best"),m_("best"),q_("best"))$ across all signals is like tuning a single polynomial degree and sampling step on a few textbook curves and expecting it to fit every unknown dataset.
+  - *Every parameter in $(L, m, q)$ is specific to the signal being analyzed*:
+    - Embedding dimension $m$ needs to satisfy Taken's theorem ($m > 2d$). For example, a 1D logistic map needs $m = 1$, Hénon ($d = 2$) needs $m >= 2$, and Lorenz or Rössler ($d = 3$) need a higher $m$.
+    - Time delay $L$ depends on the signal’s sampling rate and autocorrelation timescale, not just its governing equations. For example, discrete maps (logistic, Hénon) naturally use $L = 1$ because $x_t$ depends directly on $x_(t-1)$. Continuously sampled ODEs (Lorenz, Rössler, sinusoid) sampled at a fine step $Delta t$ have consecutive points that are nearly collinear, requiring $L > 1$. Even the exact same Lorenz system sampled at $Delta t = 0.01$ versus $Delta t = 0.1$ requires completely different values of $L$.
+    - Hidden units $q$ depends on the nonlinearity of the unknown map $f$. A linear or sinusoidal signal needs minimal curvature, whereas a sharp or higher-dimensional chaotic map requires more hidden units to approximate both $f$ and its partial derivatives accurately.
+
+  - *Reference signals may have mutually incompatible optima*
+
+#rslt[
+  The set of parameter $(L,m,q)$ heavily relies of the signal to be analyzed and therefore cannot be pre-estimated with reference signals
+]
 
 
 - *BenSaida approach:*
@@ -214,6 +247,12 @@ If reduction of ⁠S⁠ is rapid, a smaller value can be used, bringing the algo
   Problem:
   - *Spurious positive exponents*: As $m$ and $q$ grow large, the fitted neural network is unconstrained off the attractor manifold and can overfit noise, producing steep partial derivatives and inflated/spurious $hat(lambda)$ values.
 
+#rslt[
+  Doing a grid search of the biggest $lambda$ is a good start by according to Gencay & Dechert can lead to spurious $lambda$
+]
+
+
+#pagebreak()
 === Dynamically Adapting Parameters per IMF
 First IMFs = "fast", highly dynamic signals => needs big set of parameters to handle it
 Last IMFs = "slow", smoother ones => nedds a set of parameters closer to (1,1,1) to not over-estimate the dynamic => Might need decimation
