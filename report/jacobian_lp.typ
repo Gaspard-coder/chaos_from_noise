@@ -318,6 +318,8 @@ If reduction of ⁠S⁠ is rapid, a smaller value can be used, bringing the algo
 )
 *Overall conclusion*: None of these approaches fully solves the selection problem. A reliable method must account for the signal-specific nature of $(L,m,q)$ while controlling both reconstruction overfitting and the stability of the estimated derivatives.
 
+#highlight[ROADMAP: 1. Improve the detection 2. Improve the selection of $L$ and $m$]
+
 *To try next:*
 - Keep the grid search idea
 - Rather than relying on raw SSE or larger $lambda$ selection, try to use *out-of-sample cross validation* for the screening part #highlight[To explore] => NMSE and Bayesian Information Criterion (BIC)
