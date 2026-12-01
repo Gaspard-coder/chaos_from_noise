@@ -111,7 +111,7 @@ $
   lambda = lim_(M arrow.r infinity) 1/(2M) ln(v_1).
 $
 
-Litterature suggests that the approxmiation
+Litterature suggests that the approximation
 $
   hat(lambda) = 1/(2M) ln(v_1),
 $
@@ -148,11 +148,11 @@ $
 $
 
 == Non linear square (NLS) approach
-This is the approach chosent by BenSaïda. The objective function to minimize is the Sum of Squared Errors (SSE):
+This is the approach chosen by BenSaïda. The objective function to minimize is the Sum of Squared Errors (SSE):
 $
   S(theta) = sum_(t=m L + 1)^T r_t (theta)^2
 $
-where $r_t (theta) = x_t - hat(x)_t (theta)$ represents the residual at time $t$.
+where $r_t (theta) = x_t - hat(f)(x_(t-1),...,x_(t-L m),theta)$ represents the residual at time $t$.
 
 === Levenberg-Marquardt algorithm
 
@@ -191,11 +191,15 @@ If reduction of ⁠S⁠ is rapid, a smaller value can be used, bringing the algo
 *Choice of damping parameter*: #highlight[see wikipedia page as well].
 
 === Python implementation
+==== Minimizing SSE approach `main_jacobian_v4.py`
 - Initialization question:
   - screening and polishing #highlight[Rely on minimizing the SSE]
 - QR decomposition to prevent float issues
 - Question of sampling rate: orbit-consistent approach
 - Spread of the $lambda$ to measure the stability of the estimation. #highlight[Rely on minizing the SSE]
+
+==== Multiple gates filtering
+#highlight[To complete]
 
 === Methods to select the Lyapunov Exponent
 - *Minimizing the reconstruction error*
@@ -251,6 +255,88 @@ If reduction of ⁠S⁠ is rapid, a smaller value can be used, bringing the algo
   Doing a grid search of the biggest $lambda$ is a good start by according to Gencay & Dechert can lead to spurious $lambda$
 ]
 
+*Summary of the different approachs*
+#table(
+  columns: (1.15fr, 1.65fr, 3.5fr),
+  inset: 8pt,
+  align: left,
+  stroke: 0.5pt + gray,
+
+  [*Approach*], [*Selection procedure*], [*Main limitations*],
+
+  [*1. Minimizing reconstruction error*],
+  [
+    Perform a grid search over $(L, m, q)$, select the tuple minimizing the SSE,
+    $theta^* = arg min_theta S(theta)$, and compute the Lyapunov exponent.
+  ],
+  [
+    /**Complexity bias:* Raw in-sample SSE generally decreases as $m$ and $q$ increase, favoring the most complex model and encouraging overfitting.
+
+    *Unreliable derivatives:* Lyapunov exponents depend on the Jacobian of the fitted function, not only on prediction accuracy. A network can fit the observations while producing noisy or unstable derivatives, leading to spurious exponents.
+    */
+
+    *Conclusion:* Minimizing SSE alone is insufficient to select a reliable Lyapunov exponent.
+  ],
+
+  [*2. Penalizing the error (SIC)*],
+  [
+    Perform the same grid search, but select the configuration minimizing the Schwarz Information Criterion (SIC), which penalizes model complexity.
+  ],
+  [
+    /**Loss of dynamical information:* SIC may penalize medium- and high-complexity chaotic dynamics too heavily, leading to underestimated dynamics in the first EMD components.*/
+
+    *Conclusion:* Penalizing reconstruction error can suppress genuine signal dynamics.
+  ],
+
+  [*3. Hyperparameter transfer*],
+  [
+    Generate reference signals with known Lyapunov exponents, optimize $(L, m, q)$ over a grid, and select the configuration minimizing
+    $r_lambda = |lambda_"th" - hat(lambda)|$.
+    Apply this single configuration to all target signals.
+  ],
+  [
+    /**Signal dependence:* The optimal parameters are not universal.
+
+    - $m$ depends on the attractor dimension and embedding requirements.
+    - $L$ depends on the sampling interval and autocorrelation timescale.
+    - $q$ depends on the nonlinearity of the underlying function and the complexity of its derivatives.
+
+    *Incompatible optima:* Different reference signals may require substantially different configurations.*/
+
+    *Conclusion:* A configuration calibrated on reference signals cannot be assumed to generalize to arbitrary time series.
+  ],
+
+  [*4. BenSaida approach*],
+  [
+    Define the largest computationally feasible grid $(L_"max", m_"max", q_"max")$, estimate the Lyapunov exponent for every configuration, and retain the largest estimate.
+  ],
+  [
+    /**Spurious positive exponents:* Large values of $m$ and $q$ can make the neural network poorly constrained away from the attractor manifold. This encourages noise overfitting and produces excessively steep derivatives, inflating the estimated Lyapunov exponent.*/
+
+    *Conclusion:* Selecting the largest estimated exponent is a useful starting point, but it can favor spurious values.
+  ],
+)
+*Overall conclusion*: None of these approaches fully solves the selection problem. A reliable method must account for the signal-specific nature of $(L,m,q)$ while controlling both reconstruction overfitting and the stability of the estimated derivatives.
+
+*To try next:*
+- Keep the grid search idea
+- Rather than relying on raw SSE or larger $lambda$ selection, try to use *out-of-sample cross validation* for the screening part #highlight[To explore] => NMSE and Bayesian Information Criterion (BIC)
+- Compute the lyapunov exponent of the remaining configuration
+- Test *configuration stability:* A reliable configuration should belong to a region where small changes in \(L\), \(m\), or \(q\) do not produce large changes in $hat(lambda)$. #highlight[To explore]
+- Among the configurations satisfying the prediction and stability criteria, choose the one with the lowest complexity. #highlight[Will have to justify why]
+
+- Two safeguards:
+  - *Validation must be one-step-ahead*: Evaluate predictions on subsequent observed delay vectors, rather than recursively forecasting the validation series. Chaotic trajectories naturally diverge over long forecasting horizons.
+  - *No stable region means no reliable estimate*: When the estimated exponents vary substantially throughout the acceptable configurations, report that the exponent is not robustly identified rather than forcing a selection.#highlight[Have to fix a stability criteria]
+
+*To explore after if needed*
+- Optimize model complexity
+- Pre-processing inputs:
+  - Try to estimate the dominant period using PSD or mean zero-crossing period
+  - embedding lag heuristic with AMI
+  - embedding dimension heuristic with FNN or CAO's
+- Jacobian regularization by comparing it with the Rossenstein method to eliminate over-estimated $hat(lambda)$
+- surrogate testing
 
 #pagebreak()
 === Dynamically Adapting Parameters per IMF

@@ -88,3 +88,64 @@ Why? Even if two different local minima achieve similar low SSE, one of them may
 Instead of starting Levenberg-Marquardt from completely random weights (which often start with huge SSE and diverge), _rf_init uses Extreme Learning Machine / random-feature regression. It randomly draws the hidden-layer weights (W, c) n_cand times, solves for the optimal linear output weights (b0, w) analytically in one step using ridge regression ((Phi.T @ Phi + ridge * I) \ (Phi.T @ y)), and returns the parameter vector th with the lowest initial SSE.
 
 - run_lm: Damped Levenberg-Marquardt nonlinear least-squares solver with analytic Jacobian.
+
+# dynamical_jacobian.py
+
+We will just explain what differs from the `main_jacobian_v4.py` implementation.
+
+## Functions
+
+### Logging
+
+- setup_logger
+
+### Pre-processing inputs
+
+- estimate_dominant_period: Estimate the dominant period and decimate adaptively:
+  - Using the peak of the signal's Power Spectral Density
+  - Using its mean zero-crossing period
+- adaptive_decimate: Downsampling the input signal with the dominant period and apply an anti-aliasing low-pass filter
+
+### Estimate optimized L and m parameters
+
+- estimate_lag: estimate optimal delya lag L on the decimated signal using Average Mutual Information (AMI)
+- _delay_embed: construct the 2-D dealy-embeding state matrix of shape (T,m)
+- estimate_dim_cao and estimate_dim_fnn: apply respectively CAO's and Fake Nearest Neighbour heuristic to estimate embedding dimension
+
+### Neural network
+
+- _build_problem: Build the different timeseries to be computed?
+
+### Lyapunov exponent estimation
+
+- lyapunov_step: lyapunov_step is identical to lyapunov() in main_jacobian_v4.py: it computes the largest Lyapunov exponent per $L$-step map application along a single strided subsequence X[stride - 1 :: stride] via QR decomposition.
+- analyze_single_imf: apply the entire selection pipeline
+
+### Lyapunov selection
+
+- fit_single_model: it uses a single chronological 70/30 holdout split (not $k$-fold cross-validation), and it uses that validation split for model selection across (L, m, q), not for parameter screening
+  [QUESTION] How it works?
+  Instead of BenSaïda’s rule of picking the maximum $hat{lambda}$ across the whole grid (which risks selecting overfitted models with spurious exponents), fit_single_model selects $(L^*, m^*, q^*)$ using a chronological 70/30 train/validation split (without shuffling, to preserve temporal order):
+  - x_train: first 70%, Runs multi-start screening and polishing via Levenberg-Marquardt to fit the neural network parameters $theta$.
+  - x_val: last 30%, Evaluates the trained network on unseen future data (normalized using x_train’s mean and standard deviation to prevent data leakage) and computes nmse_val and bic_val
+  - Full Refit (x_full, optional): Once the winning $(L^*, m^*, q^*)$ is chosen by lowest bic_val, it refits the polished starts on the entire decimated series to compute the final lambda_orb and multi-start spread [TO BE EXPLAINED]
+
+[QUESTION] What are NMSE and BIC?
+
+- NMSE: normalized Mean Squarred Error : SSE/(T_val*Var(y_val))
+- Bayesian Information Criterion BIC= N*ln(NMSE)+ p ln(Nval) with p = 1+q(m+2).
+  BIC penalizes model complexity ($p$, the number of free network weights) against out-of-sample fit error. Minimizing bic_val prevents choosing bloated $(m, q)$ architectures that overfit noise and generate spurious Lyapunov exponents.
+
+- rosenstein_trajectory_le: Non-Jacobian largest Lyapunov exponent (per decimated sample) computed from the divergence rate of nearest-neighbor trajectories on the reconstructed attractor.
+  [QUESTION] Why? If this method works, I don't need to try the Jacobian method? And this method does not work, why should we use it as a validation tool?
+
+  Rosenstein too noisy to provide an accurate value but gives a trend so it might be used to exclude largely over-estimated lyapunov exponent
+
+- generate_iafft_surrogates: Iterative Amplitude Adjusted Fourier Transform (IAAFT) surrogates (de substitution):preserves exact power spectrum and exact amplitude distribution while destroying nonlinear phase coupling.
+
+### Utilities
+
+- _init_grid_worker: Worker initializer for ProcessPoolExecutor during the BIC grid search; stores x_train, x_val, and cfg in the worker-process global dictionary _G so large arrays are not re-serialized for every task
+- _grid_combo_task: Parallel worker function executed for one (L, m, q) combination; unpacks the tuple and calls fit_single_model on _G["x_train"] and _G["x_val"] (with x_full=None)
+- _surrogate_task: Parallel worker function for Gate 6 (IAAFT surrogate test). For surrogate index idx, it splits the surrogate series chronologically (70/30), normalizes it, offsets the RNG seed (seed + 10000 + idx), fits the winning (L*, m*, q*) model via fit_single_model, and returns (idx, nmse_val, lambda_orb) to compute empirical p-values against the real signal
+- _rejected_record: output the rejected records
