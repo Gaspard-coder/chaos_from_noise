@@ -55,7 +55,7 @@
 )
 
 
-
+// http://127.0.0.1:23635
 
 #align(right)[
   #datetime.today().display("Last version : [day]/[month]/[year]")
@@ -79,7 +79,7 @@ The idea is not to be as extensive as BenSaïda's work but to see how his approa
 Let's take a given timeseries ${x_t}^T#sub[t=1]$. The first step and in fine the core of this approach is to find the chaotic mapping $f$ to deduce $x_t$ from a sub group of its predecessors ${x#sub[t-L],x#sub[t-2L],...,x#sub[t-mL]}$:
 
 $ x_t = f(x#sub[t-L],x#sub[t-2L],...,x#sub[t-mL]) + epsilon_t, $
-where $epsilon_t$ is added white noise.
+where $epsilon_t$ is added white noise. #highlight[added to limit spurious over-estimated lyapunov exponent, cf litterature]
 
 #nb[It introduces two parameters: $m$ the embedding time delay and $L$ the lag or embedding dimension. It is reminiscent of permutation entropy sampling's parameters but don't have to be confused]
 
@@ -100,9 +100,9 @@ $
 
 Then, we introduce $U_0 = mat(1; 0; dots.v; 0)$ an unitary vector leading to
 $
-  V_M = (T_M U_0)'(T_M U_0),
+  V_M = (T_M U_0)^T (T_M U_0),
 $
-where the (.)' is the matrix transpose operator.
+where the (.)^T is the matrix transpose operator.
 
 Given the fact that $V_M$ is diagonalizable, we note $v_1 = max("Sp("V_M")")$ the largest eigenvalue of $V_M$.
 
@@ -140,7 +140,7 @@ where:
 
 As the logistic function $Psi = 1/(1+e^(-u))$ is usually used, the hyperbolic tangent $Psi = tanh$ is more efficient for this type of application.
 
-So, the reconstruction problem becomes
+So, the reconstruction problem becomes:
 $
   "Find the best set of parameters" theta = (m,L,q,A,B) "so the reconstructed timeseries"
   \ hat(x_t) approx alpha_0 + sum_(j=1)^q alpha_j tanh(beta_(0,j) + sum_(i=1)^m beta_(i,j) x_(t-i L)) + epsilon_t \
@@ -154,19 +154,65 @@ $
 $
 where $r_t (theta) = x_t - hat(x)_t (theta)$ represents the residual at time $t$.
 
-The LM algorithm relies on the gradient and the Hessian of the objective function. The gradient of $S(theta)$ is given by:
+=== Levenberg-Marquardt algorithm
 
-$nabla S(theta) = - J_theta^T r(theta),$
+The LM algorithm is used to solve non-linear least squares problemes such as least squares curve fitting. The general idea is, given a set of empirical pairs ($x_i,y_i$), find the parameter vector $theta = vec("param1", "param2", dots)$ of the model curve $f(x,theta)$ so that the sum of the squares of the deviation $S(theta)$ is minimized : $hat(theta) in "argmin"_(theta) S(theta) = "argmin"_theta sum_(i=1)^N (y_i - f(x_i,theta))²$
 
-#impt[Do not confuse $J_theta$ with the state Jacobian $J_t$ defined earlier. Here, $J_theta$ is the Jacobian matrix of the residuals with respect to the network parameters $theta$, not the lagged variables.]
+#nb[To see also: Gauss-Newton algorithm (GNA) and traditionnal gradient descent.]
 
-Instead of computing the exact and computationally expensive second derivative (the Hessian matrix $H$), the LM algorithm exploits the "sum of squares" structure of the objective function to approximate the Hessian using the Gauss-Newton method: $H approx J_theta^T J_theta$.
+The iterative algorithm is defined as follow:
+1. Initial guess $theta$, ideally close to the aimed global minimum
+2. At each iteration, replace the parameter vector $theta$ by a new estimate $theta+delta$. To estimate $delta$, we proceed by linearization known as the Gauss-Newton method:
+$f(x_i,theta+delta)=f(x_i,theta)+J_i delta$ or in vector notation $bold(f)(theta+bold(delta)) approx bold(f)(theta) + bold(J delta)$
 
-The parameter update step $Delta theta$ in the Levenberg-Marquardt algorithm is determined by solving the damped normal equations:
+where $J_i= dvp(f(x_i,theta), theta)$ is the gradient of f with respect to $theta$
 
-$(J_theta^T J_theta + mu I) Delta theta = - J_theta^T r(theta),$
+The sum $S(theta)$ of square deviations has its minimum at a zero gradient with respect to ⁠$theta$⁠. The above first-order approximation of $f(x_i,theta+delta)$ gives:
 
-where $I$ is the identity matrix and $mu > 0$ is a damping factor. When $mu$ is large, the algorithm behaves like gradient descent (taking small, robust steps). As the solution approaches the minimum, $mu$ decreases, and the algorithm behaves like the Gauss-Newton method, offering fast quadratic convergence. This explicit utilization of the problem's squared-error structure makes NLS highly efficient for chaotic signal reconstruction.
+$S(theta+delta) approx sum_(i=1)^N (y_i-f(x_i,theta)-J_i delta)²$.
+
+Let's note $r(x_i,theta)= y_i-f(x_i,theta)$ the i-th residual component of the $bold(r)$ residual vector.
+
+$S(theta+delta) approx sum_(i=1)^N (r(x_i,theta)-J_i delta)² =norm(bold(r)(theta)-bold(J delta))² #linebreak() = [bold(r)-bold(J delta)]^T [bold(r)-bold(J delta)] #linebreak() =bold(r^T r)-bold(r^T J delta)-bold((J delta)^T r) + bold((J delta)^T J delta) #linebreak() =bold(r^T r)-bold(r^T J delta)-bold(delta^T J^T r) + bold(delta^T J^T J delta)$
+
+Or $bold(r^T J delta) "and" bold((J delta)^T r)$ are scalars so equal to its transpose: $bold((r^T J delta)^T = delta^T J^T r)=bold((J delta)^T r)$. It finally leads to the quadratic fonction of $delta$:
+$ S(theta+bold(delta)) = bold(r^T r)-2(bold(r^T J delta)) + bold(delta^T J^T J delta) $
+
+Taking the derivative of this approximation with respect to $delta$:
+$nabla_(delta)(S(theta+bold(delta)))= -2bold(J^T r) + 2bold(J^T J delta)$ and set to zero $ nabla_delta S = 0 <=> bold((J^T J)delta) = bold(J^T r) $
+
+We obtain the set of $dim(theta)$ linear equations, which can be solved for $delta$ by inverting $bold((J^T J))$.
+
+*Levenberg's contribution:* Rather than solving the above equation, Levenberg chose to replace it by a "damped version" by focusing on the diagonal coefficients of the matrix:
+$ bold(J^T J) + lambda "diag"(bold(J^T J)) = bold(J^T r) $ with $lambda >0$ the damping factor, adjusted at every iteration.
+
+If reduction of ⁠S⁠ is rapid, a smaller value can be used, bringing the algorithm closer to the Gauss–Newton algorithm, whereas if an iteration gives insufficient reduction in the residual, ⁠λ⁠ can be increased, giving a step closer to the gradient-descent direction. #highlight[More detail of the wikipedia page]
+
+*Choice of damping parameter*: #highlight[see wikipedia page as well].
+
+=== Methods to select the Lyapunov Exponent
+- *Minimizing the reconstruction error*
+  1. Proceed to a grid search
+  2. Keep the tuple that provide the smaller SSE i.e $min_(theta) S(theta)$
+  3. Compute the Lyapunov Exponent
+
+  Problems:
+  - *Raw in-sample error always favors maximum complexity*: Because a feed-forward neural network is a universal approximator, adding more inputs ($m$) and hidden units ($q$) almost always reduces the in-sample fit error. Minimizing raw error would just pick $(L_max, m_max, q_max)$ every time, bringing back the redundant variables and overfitting problem.
+  - *Accurate values do not guarantee accurate derivatives*: Lyapunov exponents are computed from the Jacobian matrix (partial derivatives of $hat(f)$), not from the predicted values $hat(x_t)$ themselves. A high-complexity network can achieve near-zero reconstruction error by wiggling rapidly to fit the noise $epsilon_t$, which ruins the derivative estimates. As Gençay & Dechert explicitly warn, no matter how good the fit is on the data, an $m$-dimensional fitted function still produces $m$ derivatives and $m - n$ spurious exponents.
+
+- *Penalizing error approach*
+  1. Same process as the minimizing SSE but adding the Schwarz Information Criterion (SIC) as the selection criteria
+
+  Problems:
+  - SIC tends to eliminate medium and high-complex chaotic dynamics, meaning for use that the first components of the EMD will be largely underestimated.
+
+
+- *BenSaida approach:*
+  1. Fixing the biggest ceiling $(L_max,m_max,q_max)$ that can be computed and proceed a grid search
+  2. Estimate the lyapunov exponent for each combination
+  3. Keep the biggest one.
+  Problem:
+  - *Spurious positive exponents*: As $m$ and $q$ grow large, the fitted neural network is unconstrained off the attractor manifold and can overfit noise, producing steep partial derivatives and inflated/spurious $hat(lambda)$ values.
 
 === Dynamically Adapting Parameters per IMF
 First IMFs = "fast", highly dynamic signals => needs big set of parameters to handle it
