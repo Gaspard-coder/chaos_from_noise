@@ -35,7 +35,7 @@ SELECTION OF THE CONFIGURATION (L, m, q)
         their BIC values comparable.  Two criteria on the validation segment:
             NMSE = ||x - y||^2 / ||x||^2
             BIC  = N_val * ln(NMSE_val) + p * ln(N_val),   p = q * (m + 2) + 1
-        A configuration is kept if NMSE_val <= --nmse-max AND
+        A configuration is kept if NMSE_val <= --nmse-rel * min(NMSE_val) AND
         BIC <= (best BIC among the configurations passing the NMSE test) + --bic-delta.
         Default --bic-delta is inf: BIC then does not filter.  --no-bic-screen
         explicitly deactivates the BIC part of the screening (NMSE is kept).  A finite
@@ -128,7 +128,7 @@ Examples:
         --key x --dt 0.02 --decimate 5 --lags 1 2 --ms 3 4 5 --qs 4 6 8 10
 
     # 4. Stricter thresholds, BIC used as a filter (gap 50), debug logging to a file
-    python NLS.py --input signal.npy --nmse-max 0.02 --bic-delta 50 \
+    python NLS.py --input signal.npy --nmse-rel 5 --bic-delta 50 \
         --dlc-max 0.3 --log-level DEBUG --log-file run.log
 """
 
@@ -820,7 +820,7 @@ def screen_and_select(rows, thr, tau, allow_fallback=True, lg=log.info):
     Apply the successive screenings to the per-configuration `rows` and pick the
     final configuration.  Every row receives a "status":
         nofit     non-finite NMSE / BIC / lambda
-        nmse      NMSE_val > thr["nmse_max"]
+        nmse      NMSE_val > thr["nmse_rel"]* min(NMSE_val)
         bic       BIC > (best BIC among NMSE survivors) + thr["bic_delta"]
         dlc       DLC score > thr["dlc_max"] (or not computable)
         unstable  lambda not stable under small changes of L, m, q
@@ -841,9 +841,11 @@ def screen_and_select(rows, thr, tau, allow_fallback=True, lg=log.info):
         else:
             r["status"] = "nofit"
 
+    nmse_min = min((r["nmse_val"] for r in valid), default=float("nan"))
+    nmse_cut = thr["nmse_rel"] * nmse_min
     s1a = []
     for r in valid:
-        if r["nmse_val"] > thr["nmse_max"]:
+        if r["nmse_val"] > nmse_cut:
             r["status"] = "nmse"
         else:
             s1a.append(r)
@@ -879,6 +881,8 @@ def screen_and_select(rows, thr, tau, allow_fallback=True, lg=log.info):
     counts = dict(
         total=len(rows),
         valid=len(valid),
+        nmse_min=nmse_min,
+        nmse_cut=nmse_cut,
         nmse_ok=len(s1a),
         bic_ok=len(s1),
         dlc_ok=len(s2),
@@ -886,8 +890,8 @@ def screen_and_select(rows, thr, tau, allow_fallback=True, lg=log.info):
         bic_ref=bic_ref,
     )
     lg(
-        f"Screening 1a NMSE_val <= {thr['nmse_max']:g}: kept {len(s1a)}/{len(valid)} "
-        f"(valid fits out of {len(rows)} configs)"
+        f"Screening 1a NMSE_val <= {thr['nmse_rel']:g} * min({nmse_min:.2e}) = {nmse_cut:.2e}: "
+        f"kept {len(s1a)}/{len(valid)} (valid fits out of {len(rows)} configs)"
     )
     if thr.get("use_bic_screen", True):
         lg(
@@ -1131,7 +1135,7 @@ def process_one_file(filepath, args, lags, ms, qs, quiet=False):
         dlc_min_pairs=args.dlc_min_pairs,
     )
     thr = dict(
-        nmse_max=args.nmse_max,
+        nmse_rel=args.nmse_rel,
         bic_delta=args.bic_delta,
         dlc_max=args.dlc_max,
         stab_tol=args.stab_tol,
@@ -1337,12 +1341,12 @@ def parse_args():
         default=0.7,
         help="Fraction of the series used for training; the rest validates (default 0.7)",
     )
-    s.add_argument(
-        "--nmse-max",
-        type=float,
-        default=0.1,
-        help="Screening 1: keep configs with validation NMSE <= this (default 0.1)",
-    )
+    # s.add_argument(
+    #     "--nmse-max",
+    #     type=float,
+    #     default=0.1,
+    #     help="Screening 1: keep configs with validation NMSE <= this (default 0.1)",
+    # )
     s.add_argument(
         "--bic-delta",
         type=float,
@@ -1432,6 +1436,13 @@ def parse_args():
         default="simplest",
         help="Final pick among the stable configs: simplest = fewest parameters p, then "
         "smaller m, q, L (default, as suggested by the literature); bic = lowest validation BIC",
+    )
+    s.add_argument(
+        "--nmse-rel",
+        type=float,
+        default=10.0,
+        help="Screening 1: keep configs with validation NMSE <= this factor times "
+        "the best NMSE_val across the grid (default 10.0)",
     )
 
     r = p.add_argument_group("output & logging")

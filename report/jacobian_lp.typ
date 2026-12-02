@@ -392,6 +392,8 @@ where $p$ is the number of free parameters in the network model (for a single-hi
 
 #highlight[Then, we will have to decide how many configurations we keep/thresholds for NMSE and BIC to valide estimation]
 
+From further tests on synthetic datas, using a static NSME threshold is not a generalizable approach. We then chose to use a relative threshold, meaning we autorize best(NMSE) +/- `nmse_rel`.
+
 ==== Second screening: Local Derivative Consistency
 
 As the estimation of $lambda$ heavily relies on succesive $hat(f)$ derivatives, we will try to select configurations that have reliable local sensitivites.
