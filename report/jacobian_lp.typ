@@ -322,7 +322,7 @@ If reduction of ⁠S⁠ is rapid, a smaller value can be used, bringing the algo
 
 *To try next:*
 - Keep the grid search idea
-- Rather than relying on raw SSE or larger $lambda$ selection, try to use *out-of-sample cross validation* for the screening part #highlight[To explore] => NMSE and Bayesian Information Criterion (BIC)
+- Rather than relying on raw SSE or larger $lambda$ selection, try to use *out-of-sample cross validation* for the screening part #highlight[To explore] => NMSE and Bayesian Information Criterion (BIC) and then an other criterion to check the consistency of the Lyapunov matrixes
 - Compute the lyapunov exponent of the remaining configuration
 - Test *configuration stability:* A reliable configuration should belong to a region where small changes in \(L\), \(m\), or \(q\) do not produce large changes in $hat(lambda)$. #highlight[To explore]
 - Among the configurations satisfying the prediction and stability criteria, choose the one with the lowest complexity. #highlight[Will have to justify why]
@@ -339,6 +339,88 @@ If reduction of ⁠S⁠ is rapid, a smaller value can be used, bringing the algo
   - embedding dimension heuristic with FNN or CAO's
 - Jacobian regularization by comparing it with the Rossenstein method to eliminate over-estimated $hat(lambda)$
 - surrogate testing
+#pagebreak()
+=== An updated version of the NLS approach
+
+==== Initialization of $theta$
+
+Levenberg–Marquardt is a local optimizer. Consequently, the final solution can depend heavily on the initial parameter vector $theta_0$.
+
+For every fixed $(L,m,q)$, we generate several candidate initializations:
+$ theta_0^((s)), s=1,...,N_("starts") $
+
+#highlight[Might need to detail how each parameter is initialize]
+
+All candidate initializations have the same architecture and number of parameters $p=1+q(m+2)$
+
+Once the hidden-layer weights are initialized, we got $ H_(t,j) = tanh(beta_(0,j)+sum_(i=1)^m beta_(i,j)x_(t-i L)) $
+
+The output layer is linear in its parameters. Consequently, $alpha_0$ and $A = {alpha_j}$ can be estimated through *ridge regression*:
+$
+  (hat(alpha_0),hat(A))="argmin"_(alpha_0,A)[sum_(t in "train")(x_t-alpha_0-sum_(j=1)^q alpha_j H_(t,j))² + rho norm(A)²]
+$
+
+with $rho$ the ridge regularization parameter.
+
+For each random candidate s, we calculate $S_("train")(theta_0^((s)))= sum_(t in "train") r_(t)(theta_0^((s)))²$ and select $ theta_0^* = "argmin"_s S_("train")(theta_0^((s))) $
+
+#nb[For now, we keep initialisation candidates that provide a good SSE meaning that we advantage good reconstruction candidates. Others initialisation techniques can be also tried.]
+
+==== First screening: good reconstruction
+
+As explained before, the new selection will rely  first on out-of-sample cross validation method to do the screening.
+
+The idea is to devide the input timeseries into a training segment (70%) and a validation segment (the other 30%). Indeed, the advantage compared to a direct original-reconstructed comparison is that a network that memorizes noise or produces unstable local oscillations may perform poorly on validation data, even though its training SSE is very small.
+
+
+Each $(L,m,q)$ configuration will be then evaluated using two criterias:
+- Normalized Mean Squared Error (NMSE):
+The mean squared error (MSE) between the original input ${x_n}$ and the reconstructed signal ${y_n}$ is defined as
+
+$"MSE" = 1/N sum_(n=1)^N |x_n - y_n|²$
+
+However, small valued signals may not be taken into account as much as the larger valued signals. We then use the NMSE to solve this problem by scaling the loss function with the signal power:
+
+$"Norm"=1/N sum_(n=1)^N |x_n|²$ and so $"NMSE"="MSE"/"Norm"= (sum_(n=1)^N |x_n - y_n|²)/(sum_(n=1)^N |x_n|²)$ meaning finally $ "NMSE" = norm(x-y)_2^2/norm(x)_2^2 $
+
+- Bayesian Information Criterion (BIC) (or Schwarz Information Criterion SIC):
+$ "BIC" = N_("val") ln("NMSE"_("val")) + p ln(N_("val")) $
+
+where $p$ is the number of free parameters in the network model (for a single-hidden-layer network with $m$ inputs and $q$ hidden units, $p = q(m + 2) + 1$). This prevents both underfitting (q = 1, which caused your IMF_8–IMF_10 explosions) and overfitting to noise.
+
+#nb[As explained before, the BIC penalizes medium and highly chaotic dynamics. It is good to prevent overfitting by including noise in the approximation but can also leads to poor performances on the first IMFs]
+
+#highlight[Then, we will have to decide how many configurations we keep/thresholds for NMSE and BIC to valide estimation]
+
+==== Second screening: Local Derivative Consistency
+
+As the estimation of $lambda$ heavily relies on succesive $hat(f)$ derivatives, we will try to select configurations that have reliable local sensitivites.
+
+For each validation state $y_t$, find nearby states $y_s$ on the reconstructed attractor. The observed local change in the output is then approximately:
+$ D_("obs")(t,s)=(x_(s+1)-x_(t+1))/norm(y_s-y_t) $
+
+The neural network estimates the corresponding directional derivative: $ D_("NN")(t,s)= nabla hat(f)(y_t)^T (y_s-y_t)/norm(y_s-y_t) $
+
+We can compare these two quantities across many neighboring pairs. The idea is that:
+- The observed secant slopes provide information about how the actual dynamics change locally.
+- The neural network Jacobian provides its estimated local sensitivity.
+- If these quantities disagree substantially, the network may be fitting the signal adequately while estimating its derivatives poorly.
+
+
+This should be evaluated over several neighborhood sizes because measurement noise can make very small-scale finite differences unreliable.
+
+==== Stability Criteria
+
+Hence we have selected (L,m,q) configurations that provide good reconstruction of the timseries and of the derivative behaviors, we can additionaly test the stability of the estimated lyapunov exponent. Indeed, a reliable configuration should belong to a region where small changes in L, m, or q should not produce large changes in $hat(lambda)$. #highlight[Find litterature on  that]
+
+==== The influence of sampling intervals $Delta t$ and decimation factor $d$
+
+As the input signals sampling intervals might differ (especially references signals such as Lorenz and Rossler), we will use the per-physical_time-unit Lyapunov exponent, a normalized version using the effective sampling interval $tau = Delta t. d$ that guarantee the ability to compare the results:
+$ lambda_("phy")=lambda_("step")/(L.Delta t.d)=lambda_("step")/(L.tau) $
+
+==== Final choice
+
+As the litterature suggests, keep the more simple configuration
 
 #pagebreak()
 === Dynamically Adapting Parameters per IMF
