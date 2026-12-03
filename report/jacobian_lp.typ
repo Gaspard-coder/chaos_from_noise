@@ -422,7 +422,7 @@ $ lambda_("phy")=lambda_("step")/(L.Delta t.d)=lambda_("step")/(L.tau) $
 
 ==== Final choice
 
-As the litterature suggests, keep the more simple configuration
+As the litterature suggests, we tried to keep the more simple configuration but it sometimes did work. Then we tried to use the stability of $hat(lambda)$ as the final selection criteria.
 
 #pagebreak()
 === Dynamically Adapting Parameters per IMF
