@@ -200,7 +200,7 @@ If reduction of ⁠S⁠ is rapid, a smaller value can be used, bringing the algo
 
 ==== Multiple gates filtering
 #highlight[To complete]
-
+#pagebreak()
 === Methods to select the Lyapunov Exponent
 - *Minimizing the reconstruction error*
   1. Proceed to a grid search
@@ -394,7 +394,7 @@ where $p$ is the number of free parameters in the network model (for a single-hi
 
 From further tests on synthetic datas, using a static NSME threshold is not a generalizable approach. We then chose to use a relative threshold, meaning we autorize best(NMSE) +/- `nmse_rel`.
 
-==== Second screening: Local Derivative Consistency
+==== Second screening: Local Derivative Consistency (LDC)
 
 As the estimation of $lambda$ heavily relies on succesive $hat(f)$ derivatives, we will try to select configurations that have reliable local sensitivites.
 
@@ -413,7 +413,7 @@ This should be evaluated over several neighborhood sizes because measurement noi
 
 ==== Stability Criteria
 
-Hence we have selected (L,m,q) configurations that provide good reconstruction of the timseries and of the derivative behaviors, we can additionaly test the stability of the estimated lyapunov exponent. Indeed, a reliable configuration should belong to a region where small changes in L, m, or q should not produce large changes in $hat(lambda)$. #highlight[Find litterature on  that]
+Hence we have selected (L,m,q) configurations that provide good reconstruction of the timseries and of the derivative behaviors, we can additionaly test the stability of the estimated lyapunov exponent. Indeed, a reliable configuration should belong to a region where small changes in L, m, or q should not produce large changes in $hat(lambda)$. #highlight[Find litterature on  that + detail the process with number]
 
 ==== The influence of sampling intervals $Delta t$ and decimation factor $d$
 
@@ -422,7 +422,34 @@ $ lambda_("phy")=lambda_("step")/(L.Delta t.d)=lambda_("step")/(L.tau) $
 
 ==== Final choice
 
-As the litterature suggests, we tried to keep the more simple configuration but it sometimes did work. Then we tried to use the stability of $hat(lambda)$ as the final selection criteria.
+As the litterature suggests, we tried to keep the more simple configuration but it sometimes did not work. Then we tried to use the stability of $hat(lambda)$ as the final selection criteria.
+#pagebreak()
+=== New tests
+We have now to test this updated approach of signals of reference:
+- Chaotic mapping: Henon map (a=1.4, b=0.3), Logistic map (r=4), lorenz map(dt=0.02, decimate =5), rossler map (dt=0.1, decimate=5)
+- Predictable functions: linear, sinusoid and sawtooth
+
+To work on the same basis, we used the same set of parameters $(L_max=2,m_max=3,q_max=10$ for every signal and we applied the decimation correlated with every sampling frequency. For now, we kept the smallest $(L,m,q)$ configuration.
+
+#table(
+  columns: (auto,auto,auto,auto,auto),
+  align: center,
+  inset: 5pt,
+  stroke: 0.5pt,
+
+  [Signal],[Best $(L,m,q)$],[$lambda_("phy")$],[$lambda_("th")$],[Stability],
+  [Henon map],[2,4,10],[0.422964],[0.4192],[Not stable],
+  [Rossler],[1,3,7],[0.046497],[0.065],[Stable],
+  [Lorenz],[1,3,5],[0.985185],[0.92],[Stable],
+  [Logistic map],[1,1,9],[0.693196],[0.6931],[Not stable],
+  [linear],[1,3,4],[2,73],[0],[Not stable],
+  [sinusoid],[2,3,6],[1.039887],[0],[Not stable],
+  [sawtooh],[1,1,2],[0.000555],[0],[Not stable]
+
+)
+
+Depsite good estimation for chaotic signals, the method for now struggle to eliminate non chaotic ones. The next thing to work on is the decision criteria, as minimizing the configuration does not seem to be enough.
+
 
 #pagebreak()
 === Dynamically Adapting Parameters per IMF
