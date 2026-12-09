@@ -561,7 +561,7 @@ Never use "largest $lambda$" to judge which solver/method is better. A poorly co
 
 The provided MATLAB script implements a complete, automated pipeline from *Nonlinear Time Series Analysis (NTSA)* to estimate the *Largest Lyapunov Exponent (LLE)*—a key metric used to detect and quantify deterministic chaos in a single scalar time series $x(t)$. Because no sampling frequency ($f_s$) is provided, the exponent is computed in units of $"samples"^(-1)$ (or $"bits/sample"$ if converted to base-2 logarithms).
 
-= 1. Theoretical Foundations of the Code
+== Theoretical Foundations of the Code
 
 == Phase Space Reconstruction (Takens' Embedding Theorem)
 In experimental or empirical systems, we rarely observe all state variables simultaneously; instead, we measure a single scalar projection $x(n)$. *Takens' Embedding Theorem* proves that the topological and dynamical properties of the full, multidimensional attractor can be faithfully reconstructed from a single time series using *delay coordinates*.
@@ -614,7 +614,7 @@ $ y(k) approx lambda_1 k + c $
 - *$lambda_1 = 0$:* Periodic or quasi-periodic limit cycle (trajectories remain parallel).
 - *$lambda_1 < 0$:* Convergence to a stable fixed point.
 
-= 2. Key Optimizations in the Refactored Code
+== Key Optimizations in the Refactored Code
 
 + *Encapsulation & Optional Arguments:* Converted into a reusable MATLAB function using `arguments` validation, allowing default parameters while permitting user overrides and optional plotting.
 + *Vectorized Autocorrelation & Hankel Embedding:* Replaced loop-based phase space construction with direct index matrices (`idx_mat = (1:M)' + (0:m-1)*tau`), eliminating redundant memory allocations.

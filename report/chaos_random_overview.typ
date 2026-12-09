@@ -1,6 +1,6 @@
 #set page(
   paper: "a4",
-  margin : 2.5cm
+  margin: 2.5cm,
 )
 
 #set text(
@@ -84,9 +84,9 @@ Each component stays in the time domain and is the same lenght as the original s
 - Same idea as the Fourier or Wavelet Transform
 - Perfect reconstruction with finite number of components
 - Each component is called an Intrinsic Mode Function (IMF). They are locally orthogonal and a simple oscillatory mode.
-- The first IMF carries the most oscillating component 
+- The first IMF carries the most oscillating component
 
-An IMF $c(t)$ is a function that admits a well-behaved Hilbert transform (yielding a physically meaningful instantaneous frequency $omega(t)=dv(phi(t),t)$
+An IMF $c(t)$ is a function that admits a well-behaved Hilbert transform (yielding a physically meaningful instantaneous frequency $omega(t)=dv(phi(t), t)$
 
 To guarante this, $c(t)$ must satisfy two conditions over its domain [t_0,t_N]:
 1. Extrema and zero-crossing balance: The number of local extrema $N_("ext")$ (total of local maxima and local minima) and the number of zero-crossings $N_("zc")$ must either be equal or differ by at most one: $|N_("ext")-N_("zc")| <= 1$
@@ -99,9 +99,9 @@ The procedure of extracting an IMF is called sifting. The sifting process is as 
 - Repeat the procedure for the local minima to produce the lower envelope
 
 The upper and lower envelopes should cover all the data between them. Their mean is noted $m_1$. The difference between the data and $m_1$ is the first component $h_1$:
-$ X(t) - m_1 = h_1 $ 
+$ X(t) - m_1 = h_1 $
 
-Ideally, $h_1$ should satisfy the definition of an IMF, since the construction of $h_1$ described above should have made it symmetric and having all maxima positive and all minima negative. After the first round of sifting, a crest may become a local maximum. New extrema generated in this way actually reveal the proper modes lost in the initial examination. 
+Ideally, $h_1$ should satisfy the definition of an IMF, since the construction of $h_1$ described above should have made it symmetric and having all maxima positive and all minima negative. After the first round of sifting, a crest may become a local maximum. New extrema generated in this way actually reveal the proper modes lost in the initial examination.
 
 In the subsequent sifting process, $h_1$ can only be treated as a proto-IMF. In the next step, $h_1$ is treated as data:
 $ h_1 - m_11 = h_11 $
@@ -134,17 +134,18 @@ As shown by Flandrin, Rilling & Gonçalvès (2004), when EMD is applied to fract
 === Hilbert Spectral Analysis (HSA)
 The HSA is a method for examining each IMF's instantaneous frequency, defined as "as the time derivative of the signal's phase angle.":
 $ phi(t) = arg(s(t)) $ then instantaneous frequency is defined as as the time derivative of the signal's phase angle
-$ f(t) = 1/(2pi) omega(t) = 1/(2pi) dv(phi(t),t) $
+$ f(t) = 1/(2pi) omega(t) = 1/(2pi) dv(phi(t), t) $
 
 Having obtained the intrinsic mode function components, the instantaneous frequency can be computed using the Hilbert transform. After performing the Hilbert transform on each IMF component, the original data can be expressed as the real part, Real, in the following form:
 
 $ X(t) = "Real" sum a_j (t)exp(i integral w_j (t) "dt") $
 
 Once $c_k (t)$ is extracted, its analytic signal $z_k (t)$ is formed via the Hilbert transform $H$:
-$ z_k (t) = c_k (t) + i H(c_k (t)) = A_k (t) exp(i phi_k (t)),
-
-H(c_k (t)) = 1/pi P.V. integral(-inf,inf) (c_k(tau))/(t-tau) d tau $
-yielding the instantaneous $A_k (t)=sqrt(c_k (t)² +H(c_k (t))²)$ and instantaneous frequency $omega_k (t)= dv(phi_k (t),t)$ which together form the time-frequency-energy Hilbert-Huang Spectrum $H(omega,t)$
+$
+  z_k (t) = c_k (t) + i H(c_k (t)) = A_k (t) exp(i phi_k (t)),
+  H(c_k (t)) = 1/pi P.V. integral(-inf, inf) (c_k(tau))/(t-tau) d tau
+$
+yielding the instantaneous $A_k (t)=sqrt(c_k (t)² +H(c_k (t))²)$ and instantaneous frequency $omega_k (t)= dv(phi_k (t), t)$ which together form the time-frequency-energy Hilbert-Huang Spectrum $H(omega,t)$
 
 === Mathematical Properties of IMFs That Govern LLE Estimation
 
@@ -219,14 +220,14 @@ Parameters:
 - Display               - Toggle sifting diagnostic table: 0 or 1 (default: 0).
 - SampleRate            - Sampling frequency of signal in Hz.
 
-According to the bibliography `Empirical_Mode_Decomposition_-_an_introduction`, we first use emd with `MaxNumIMF = 8` (3 spikes in the residual) and `Interpolation = spline`, others parameters still at default. #highlight(fill:yellow)[(empirical quality criteria, to discuss)]
+According to the bibliography `Empirical_Mode_Decomposition_-_an_introduction`, we first use emd with `MaxNumIMF = 8` (3 spikes in the residual) and `Interpolation = spline`, others parameters still at default. #highlight(fill: yellow)[(empirical quality criteria, to discuss)]
 
 Finally we generated `MaxNumIM = 10`
 
 = Tools for IMF characterization
 
 == runstest
-Run test for *randomness*. For now, we just use `runstest(data,'Alpha')` with Alpha the significance level. #highlight(fill:yellow)[criterias to be discussed]
+Run test for *randomness*. For now, we just use `runstest(data,'Alpha')` with Alpha the significance level. #highlight(fill: yellow)[criterias to be discussed]
 
 All parameters:
 - x (Required Data Input): Vector containing the sequence of data values to be tested for randomness.
@@ -243,11 +244,11 @@ All parameters:
 
 - Tail (Alternative Hypothesis): String or character vector indicating the direction of the two-sample hypothesis test:
 
-    'both' (Default) — Two-tailed test testing whether the number of runs is significantly higher or lower than expected.
+  'both' (Default) — Two-tailed test testing whether the number of runs is significantly higher or lower than expected.
 
-    'right' — One-tailed test testing whether the number of runs is significantly greater than expected.
+  'right' — One-tailed test testing whether the number of runs is significantly greater than expected.
 
-    'left' — One-tailed test testing whether the number of runs is significantly less than expected.
+  'left' — One-tailed test testing whether the number of runs is significantly less than expected.
 
 *Example of output:*
 File: IMF_1.mat       | h: 1 | p-value: 0.0000 | Runs: 6570 | Decision: REJECT Null (Non-Random)
@@ -282,7 +283,7 @@ The core theory of RQA states that the visual structures within a Recurrence Plo
 Well-known criteria to identify chaotic behaviour but how to compute it given the fact that we don't now the sampling frequency $F_s$ of the reconstructed components IMFs?
 
 === Going back on the working of the EMD MATLAB function
-The initial decomposition into IMFs keeps the same sampling frequency as the input signal. What changes for every IMF is the instantaneous frequency (characteristic oscillation frequency). 
+The initial decomposition into IMFs keeps the same sampling frequency as the input signal. What changes for every IMF is the instantaneous frequency (characteristic oscillation frequency).
 
 === Rosenstein's algorithm and `lyapunovExponent` MATLAB function
 Algorithms that calculate Lyapunov Exponents (like Rosenstein's or Wolf's) are strictly designed for stationary deterministic systems. Real-world signals (like atmospheric noise) are highly non-stationary. If you apply the LLE algorithm directly to raw, non-stationary data, the reconstructed phase-space attractor is mathematically invalid.
@@ -303,7 +304,7 @@ Then we plot the decomposition of the first frac_alea signal on the HxC plane, l
 
 #figure(
   image("figures/HxC_fracalea_1.png"),
-  caption: [IMFs positionning on the Entropy-Complexity plane from the decomposition of frac_alea_1]
+  caption: [IMFs positionning on the Entropy-Complexity plane from the decomposition of frac_alea_1],
 )
 
 RQ: IMF_frac_alea_1 is the original signal.
@@ -317,18 +318,18 @@ For now, `alpha =0.05`
 
 #figure(
   table(
-    columns: (1fr,1fr,1fr,1fr,1fr),
-    table.header([File],[h],[p-value],[runs], [Decision]),
-    [IMF_1],[1],[0],[6749],[Non-Random],
-    [IMF_2],[1],[0],[2696],[Non-Random],
-    [IMF_3],[1],[0],[1130],[Non-Random],
-    [IMF_4],[1],[0],[472],[Non-Random],
-    [IMF_5],[1],[0],[204],[Non-Random],
-    [IMF_6],[1],[0],[84],[Non-Random],
-    [IMF_7],[1],[0],[34],[Non-Random],
-    [IMF_8],[1],[0],[16],[Non-Random],
+    columns: (1fr, 1fr, 1fr, 1fr, 1fr),
+    table.header([File], [h], [p-value], [runs], [Decision]),
+    [IMF_1], [1], [0], [6749], [Non-Random],
+    [IMF_2], [1], [0], [2696], [Non-Random],
+    [IMF_3], [1], [0], [1130], [Non-Random],
+    [IMF_4], [1], [0], [472], [Non-Random],
+    [IMF_5], [1], [0], [204], [Non-Random],
+    [IMF_6], [1], [0], [84], [Non-Random],
+    [IMF_7], [1], [0], [34], [Non-Random],
+    [IMF_8], [1], [0], [16], [Non-Random],
   ),
-  caption: [Randomness classification for the EMD of frac_alea_1]
+  caption: [Randomness classification for the EMD of frac_alea_1],
 )
 Quite accurate, nobody is random
 
@@ -337,27 +338,27 @@ For now we just tried with default parameters ie:
 - ActiveFN:'tanh' Activation function used in the neural network estimation ('tanh', 'logistic', or 'sigmoid')
 - maxOrders[5, 6, 5] Vector specifying maximum model orders $[L, m, q]$.
 - alpha: 0.05 Significance level for the test ($5\%$).
-- flag: 'VARY' Mode specifying whether to vary order triplets $[L, m, q]$ ('VARY') or fix them ('FIX').#highlight(fill:yellow)[To be discussed]
+- flag: 'VARY' Mode specifying whether to vary order triplets $[L, m, q]$ ('VARY') or fix them ('FIX').#highlight(fill: yellow)[To be discussed]
 Nb : the lyapunov exponent is computed without the use of the associated matlab function => no sampling frequency
 
 We obtain
 #figure(
   table(
-    columns: (1fr,1fr,1fr,1fr,1fr,1fr),
-    table.header([File],[h],[p-value],[$lambda$],[Orders], [Decision]),
-    [IMF_1],[1],[0],[-0.2858],[[1, 6, 4]],[Non-Chaotic],
-    [IMF_2],[1],[0],[-0.0800],[[1, 3, 1]],[Non-Chaotic],
-    [IMF_3],[0],[0.2123],[-0.0102],[[1, 3, 2]],[Chaotic],
-    [IMF_4],[0],[1],[0.0401],[[1, 4, 1]],[Chaotic],
-    [IMF_5],[0],[1],[0.6365],[[2, 3, 1]],[Chaotic],
-    [IMF_6],[0],[1],[0.7834],[[3, 5, 1]],[Chaotic],
-    [IMF_7],[0],[1],[0.7817],[[2, 3, 1]],[Chaotic],
-    [IMF_8],[0],[1],[0.7834],[[5, 3, 1]],[Chaotic],
+    columns: (1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    table.header([File], [h], [p-value], [$lambda$], [Orders], [Decision]),
+    [IMF_1], [1], [0], [-0.2858], [[1, 6, 4]], [Non-Chaotic],
+    [IMF_2], [1], [0], [-0.0800], [[1, 3, 1]], [Non-Chaotic],
+    [IMF_3], [0], [0.2123], [-0.0102], [[1, 3, 2]], [Chaotic],
+    [IMF_4], [0], [1], [0.0401], [[1, 4, 1]], [Chaotic],
+    [IMF_5], [0], [1], [0.6365], [[2, 3, 1]], [Chaotic],
+    [IMF_6], [0], [1], [0.7834], [[3, 5, 1]], [Chaotic],
+    [IMF_7], [0], [1], [0.7817], [[2, 3, 1]], [Chaotic],
+    [IMF_8], [0], [1], [0.7834], [[5, 3, 1]], [Chaotic],
   ),
-  caption: [Chaos classification for the EMD of frac_alea_1]
+  caption: [Chaos classification for the EMD of frac_alea_1],
 )
 
-Observations: Efficient for rejecting randomness but not deterministic behavior. #highlight(fill:yellow)[Need to tune it]
+Observations: Efficient for rejecting randomness but not deterministic behavior. #highlight(fill: yellow)[Need to tune it]
 
 === Deter test
 To give a first idea, we run the deter test on the EMD of a random atmospherical signal `frac_alea_EMD_2` with $m=3, tau=2 "and" epsilon=0.1$
@@ -369,9 +370,7 @@ To give a first idea, we run the deter test on the EMD of a random atmospherical
     align: (left, right, left),
     stroke: none,
     table.hline(),
-    table.header(
-      [*File Name*], [*DET (%)*], [*Classification*],
-    ),
+    table.header([*File Name*], [*DET (%)*], [*Classification*]),
     table.hline(stroke: 0.5pt),
     [`IMF_1.mat`], [20.701], [Random/Noisy],
     [`IMF_2.mat`], [81.011], [Deterministic],
@@ -393,7 +392,7 @@ The $epsilon$ seems too lose here, as almost every component of the decompositio
 
 #figure(
   image("figures/HxC_fracalea_EMD_2.png"),
-  caption: [Complexity Entropy plane for the EMD of frac_alea_2]
+  caption: [Complexity Entropy plane for the EMD of frac_alea_2],
 )
 
 With $epsilon = 0.05$ and $epsilon=0.01$
@@ -405,9 +404,7 @@ With $epsilon = 0.05$ and $epsilon=0.01$
     align: (left, right, left),
     stroke: none,
     table.hline(),
-    table.header(
-      [*File Name*], [*DET (%)*], [*Classification*],
-    ),
+    table.header([*File Name*], [*DET (%)*], [*Classification*]),
     table.hline(stroke: 0.5pt),
     [`IMF_1.mat`], [8.9129], [Random/Noisy],
     [`IMF_2.mat`], [54.478], [Deterministic],
@@ -432,9 +429,7 @@ With $epsilon = 0.05$ and $epsilon=0.01$
     align: (left, right, left),
     stroke: none,
     table.hline(),
-    table.header(
-      [*File Name*], [*DET (%)*], [*Classification*],
-    ),
+    table.header([*File Name*], [*DET (%)*], [*Classification*]),
     table.hline(stroke: 0.5pt),
     [`IMF_1.mat`], [0.44798], [Random/Noisy],
     [`IMF_2.mat`], [6.898], [Random/Noisy],
@@ -461,9 +456,7 @@ Finally, with $epsilon=0.001$, each means a difference in the trajectory of 0.1%
     align: (left, right, left),
     stroke: none,
     table.hline(),
-    table.header(
-      [*File Name*], [*DET (%)*], [*Classification*],
-    ),
+    table.header([*File Name*], [*DET (%)*], [*Classification*]),
     table.hline(stroke: 0.5pt),
     [`IMF_1.mat`], [0], [Random/Noisy],
     [`IMF_2.mat`], [0], [Random/Noisy],
@@ -474,7 +467,7 @@ Finally, with $epsilon=0.001$, each means a difference in the trajectory of 0.1%
     [`IMF_7.mat`], [98.187], [Deterministic],
     [`IMF_8.mat`], [98.808], [Deterministic],
     [`IMF_9.mat`], [99.489], [Deterministic],
-        [`IMF_10.mat`], [98.658], [Deterministic],
+    [`IMF_10.mat`], [98.658], [Deterministic],
 
     [`IMF_frac_alea_2.mat`], [NaN], [Random/Noisy],
     table.hline(),
@@ -486,7 +479,7 @@ Fine tuning only $epsilon$ might not be enough to distinguish determinist from o
 
 === Fine-tuning deter test parameters
 To proceed the most efficient sweep in the parameters ($m, tau, epsilon$) of deter test, we generated 10 000 points synthetical signals and labelled them:
-- Deterministic: Chirp, exxponential, henon map, linera, logistic map, lorenz map, polynomial, quadratic, rossler map, sawtooth, sinusoid, two tone 
+- Deterministic: Chirp, exxponential, henon map, linera, logistic map, lorenz map, polynomial, quadratic, rossler map, sawtooth, sinusoid, two tone
 - Random: AR1 colored, random binary, random walk, smoothed noise, white gaussian, white uniform
 
 We used the following quality parameters:
@@ -500,20 +493,30 @@ We used the following quality parameters:
 We generated 3 independent realisations of each signal, leading to 54 labelled timeseries to be used. We swept for $m in [2:6], tau in [1:3] "and" epsilon in [0.01,0.03,0.05,0.07,0.1]$. To shorten the computation time, we first used only 2000 points for the first try:
 
 #table(
-  columns: (auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto),
+  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
   align: center,
   inset: 5pt,
   stroke: 0.5pt,
 
-  [*m*], [*tau*], [*eps*], [*Accuracy*], [*Balanced Accuracy*],
-  [*TPR*], [*TNR*], [*AUC*], [*OptThreshold*],
-  [*OptBalAccuracy*], [*MeanDET_Det*], [*MeanDET_Rnd*], [*Margin*],
+  [*m*],
+  [*tau*],
+  [*eps*],
+  [*Accuracy*],
+  [*Balanced Accuracy*],
+  [*TPR*],
+  [*TNR*],
+  [*AUC*],
+  [*OptThreshold*],
+  [*OptBalAccuracy*],
+  [*MeanDET_Det*],
+  [*MeanDET_Rnd*],
+  [*Margin*],
 
   [5], [2], [0.01], [1], [1], [1], [1], [1], [50.034], [1], [96.092], [3.1745], [50.263],
-  [6], [2], [0.01], [1], [1], [1], [1], [1], [47.22],  [1], [96.16],  [2.1236], [48.964],
+  [6], [2], [0.01], [1], [1], [1], [1], [1], [47.22], [1], [96.16], [2.1236], [48.964],
   [4], [2], [0.01], [1], [1], [1], [1], [1], [52.834], [1], [96.078], [4.7419], [46.886],
   [3], [2], [0.01], [1], [1], [1], [1], [1], [55.905], [1], [95.599], [7.5883], [38.093],
-  [4], [3], [0.01], [1], [1], [1], [1], [1], [45.167], [1], [96.114], [5.1],    [31.859],
+  [4], [3], [0.01], [1], [1], [1], [1], [1], [45.167], [1], [96.114], [5.1], [31.859],
 )
 
 #rslt[
@@ -525,14 +528,24 @@ We did the computation again but with 10 000 points:
 #text(weight: "bold")[Top parameter sets (ranked by BalancedAccuracy, threshold = 40%):]
 
 #table(
-  columns: (auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto),
+  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
   align: center,
   inset: 5pt,
   stroke: 0.5pt,
 
-  [*m*], [*tau*], [*eps*], [*Accuracy*], [*BalancedAccuracy*],
-  [*TPR*], [*TNR*], [*AUC*], [*OptThreshold*],
-  [*OptBalAccuracy*], [*MeanDET_Det*], [*MeanDET_Rnd*], [*Margin*],
+  [*m*],
+  [*tau*],
+  [*eps*],
+  [*Accuracy*],
+  [*BalancedAccuracy*],
+  [*TPR*],
+  [*TNR*],
+  [*AUC*],
+  [*OptThreshold*],
+  [*OptBalAccuracy*],
+  [*MeanDET_Det*],
+  [*MeanDET_Rnd*],
+  [*Margin*],
 
   [6], [2], [0.01], [0.96296], [0.94444], [1], [0.88889], [1], [71.027], [1], [96.149], [7.9543], [11.912],
   [5], [2], [0.01], [0.96296], [0.94444], [1], [0.88889], [1], [71.696], [1], [95.992], [8.8499], [9.0605],
@@ -543,24 +556,34 @@ We did the computation again but with 10 000 points:
 This time, we got some misclassification:
 
 #figure(
-  image("figures/deter_test_10000.png")
+  image("figures/deter_test_10000.png"),
 )
 
-But given the type of application, we can remove the binary and the random walk from the candidates and redo a parameter research. 
+But given the type of application, we can remove the binary and the random walk from the candidates and redo a parameter research.
 
 It leads to
 
 #text(weight: "bold")[Top parameter sets (ranked by BalancedAccuracy, threshold = 40%):]
 
 #table(
-  columns: (auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto),
+  columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
   align: center,
   inset: 5pt,
   stroke: 0.5pt,
 
-  [*m*], [*tau*], [*eps*], [*Accuracy*], [*BalancedAccuracy*],
-  [*TPR*], [*TNR*], [*AUC*], [*OptThreshold*],
-  [*OptBalAccuracy*], [*MeanDET_Det*], [*MeanDET_Rnd*], [*Margin*],
+  [*m*],
+  [*tau*],
+  [*eps*],
+  [*Accuracy*],
+  [*BalancedAccuracy*],
+  [*TPR*],
+  [*TNR*],
+  [*AUC*],
+  [*OptThreshold*],
+  [*OptBalAccuracy*],
+  [*MeanDET_Det*],
+  [*MeanDET_Rnd*],
+  [*Margin*],
 
   [6], [2], [0.01], [1], [1], [1], [1], [1], [38.492], [1], [96.149], [0], [76.983],
   [5], [2], [0.01], [1], [1], [1], [1], [1], [38.113], [1], [95.992], [0], [76.227],
@@ -588,9 +611,7 @@ We now apply `deter_test_batch` to `frac_alea_EMD_2` with the optimized paramete
     align: (left, right, left),
     stroke: none,
     table.hline(),
-    table.header(
-      [*File Name*], [*DET (%)*], [*Classification*],
-    ),
+    table.header([*File Name*], [*DET (%)*], [*Classification*]),
     table.hline(stroke: 0.5pt),
     [`IMF_1.mat`], [0], [Random/Noisy],
     [`IMF_2.mat`], [11.765], [Random/Noisy],
@@ -615,7 +636,7 @@ As we see, the rejection of randomness on chaotic signals works pretty well. We 
 
 #figure(
   image("figures/Random IMF Components per Subfolder fracalea.png"),
-  caption: [Number of random signals for each EMD]
+  caption: [Number of random signals for each EMD],
 )
 
 For every decomposition, the only random signal detected is the original signal itself (except for the first one that is somehow not considered as random)
@@ -624,7 +645,7 @@ For every decomposition, the only random signal detected is the original signal 
 
 #figure(
   image("figures/Random IMF Components per Subfolder ruidoblanco.png"),
-  caption: [Number of random signals for each EMD]
+  caption: [Number of random signals for each EMD],
 )
 
 This time every original signal is well-detected and there is still no random sub-signals.
@@ -634,8 +655,8 @@ Given the fact that some tests sometimes struggle to characterize the first comp
 to be more precise.
 
 #figure(
-  image("figures/frac_alea_EMD_2.1_energy.png",width: 130%),
-  caption: [Repartition of energy in the EMD of L1, the first component of the frac_alea EMD]
+  image("figures/frac_alea_EMD_2.1_energy.png", width: 130%),
+  caption: [Repartition of energy in the EMD of L1, the first component of the frac_alea EMD],
 )
 It appears that the first component of the sub-decomposition, noted L1.1, concentrated for 99.17% of the total energy of L1.
 
@@ -643,17 +664,17 @@ When plotting the sub-decomposition on the HxC plane, we obtained:
 
 #figure(
   image("figures/HxC_frac_alea_IMF_1_EMD_2.png"),
-  caption: [EMD of L1, the first component of the EMD of frac_alea, on the HxC plane ($m=6,tau=1$)]
+  caption: [EMD of L1, the first component of the EMD of frac_alea, on the HxC plane ($m=6,tau=1$)],
 )
 
-The L1.1 component appears clearly chaotic and we might conclude that L1 is also chaotic. #highlight(fill:yellow)[might need to confirm it with others metrics]
+The L1.1 component appears clearly chaotic and we might conclude that L1 is also chaotic. #highlight(fill: yellow)[might need to confirm it with others metrics]
 
 == Autocorrelation
 
 First approach with $tau$ from 0 to 2000 (N#sub[sample]/4)
 #figure(
-  image("figures/autocorrelation_frac_alea_EMD_2.png",width: 120%),
-  caption: [ACF for the components of the EMD of frac_alea_2]
+  image("figures/autocorrelation_frac_alea_EMD_2.png", width: 120%),
+  caption: [ACF for the components of the EMD of frac_alea_2],
 )
 All of them cross 0: at least partially chaotic. Difficult to use as a precise tool to distinguish determinist and chaotic behavior
 
@@ -679,10 +700,12 @@ $ C(r) = frac(2, N_m (N_m - 1)) sum_(i=1)^(N_m - 1) sum_(j=i+1)^(N_m) Theta(r - 
 
 where $norm(dot)$ denotes the Euclidean norm in $RR^m$, and $Theta(dot)$ is the Heaviside step function:
 
-$ Theta(u) = cases(
-  1 & "if" u >= 0,
-  0 & "if" u < 0
-) $
+$
+  Theta(u) = cases(
+    1 & "if" u >= 0,
+    0 & "if" u < 0
+  )
+$
 
 === Power-Law Scaling and Dimension Estimation
 
@@ -713,14 +736,14 @@ One more time, we will try this test by comparing the classification result with
 
 #figure(
   image("figures/HxC_fracalea_EMD_2.png"),
-  caption: [Complexity Entropy plane for the EMD of frac_alea_2]
+  caption: [Complexity Entropy plane for the EMD of frac_alea_2],
 )
 
 #figure(
   {
     set text(size: 8.5pt)
     table(
-      columns: (auto, auto,auto,auto,auto,auto, 1fr),
+      columns: (auto, auto, auto, auto, auto, auto, 1fr),
       align: (left, center, center, center, center, center, left),
       inset: (x: 5pt, y: 6pt),
       stroke: 0.5pt + luma(180),
@@ -738,9 +761,30 @@ One more time, we will try this test by comparing the classification result with
       [`IMF_5.mat`], [1.3123], [1.4246], [1.5107], [1.5846], [1.6781], [Chaotic (Deterministic Chaos)],
       [`IMF_6.mat`], [1.1158], [1.2223], [1.2654], [1.3252], [1.3913], [Chaotic (Deterministic Chaos)],
       [`IMF_7.mat`], [1.0229], [1.0671], [1.1028], [1.1353], [1.1574], [Chaotic (Deterministic Chaos)],
-      [`IMF_8.mat`], [0.9614], [0.9728], [0.9806], [1.0038], [1.0183], [Deterministic Regular (Periodic / Quasi-periodic)],
-      [`IMF_9.mat`], [0.8223], [0.8256], [0.8354], [0.8402], [0.8444], [Deterministic Regular (Periodic / Quasi-periodic)],
-      [`IMF_10.mat`], [0.8940], [0.8951], [0.8945], [0.8984], [0.8992], [Deterministic Regular (Periodic / Quasi-periodic)],
+      [`IMF_8.mat`],
+      [0.9614],
+      [0.9728],
+      [0.9806],
+      [1.0038],
+      [1.0183],
+      [Deterministic Regular (Periodic / Quasi-periodic)],
+
+      [`IMF_9.mat`],
+      [0.8223],
+      [0.8256],
+      [0.8354],
+      [0.8402],
+      [0.8444],
+      [Deterministic Regular (Periodic / Quasi-periodic)],
+
+      [`IMF_10.mat`],
+      [0.8940],
+      [0.8951],
+      [0.8945],
+      [0.8984],
+      [0.8992],
+      [Deterministic Regular (Periodic / Quasi-periodic)],
+
       [`IMF_frac_alea_2.mat`], [1.8882], [2.7148], [3.4541], [4.1162], [4.7309], [Random / Stochastic Noise],
     )
   },
@@ -763,9 +807,9 @@ One more time, we will try this test by comparing the classification result with
 ]
 
 === Improving the computation of Correlation dimension
-Despite the test seems already pretty efficient, we want it to be perfect on the signal classification. 
+Despite the test seems already pretty efficient, we want it to be perfect on the signal classification.
 To achieve this goal, we need to calibrate the different thresold. For this purpose, we will one more time use synthetic signals:
-- Deterministic: Chirp, exxponential, henon map, linera, logistic map, lorenz map, polynomial, quadratic, rossler map, sawtooth, sinusoid, two tone 
+- Deterministic: Chirp, exxponential, henon map, linera, logistic map, lorenz map, polynomial, quadratic, rossler map, sawtooth, sinusoid, two tone
 - Random: AR1 colored, smoothed noise, white gaussian, white uniform
 
 First approach with a light $m=6$ (`cor_dim_sweep('database/generated_sig/deter_test_sweep',6,'auto',true);`)
@@ -788,18 +832,125 @@ Then the best parameters are:
         table.cell(rowspan: 2, align: bottom + left)[*Signal Classification*],
         [$m = 2$], [$m = 3$], [$m = 4$], [$m = 5$], [$m = 6$], [$m = 7$], [$m = 8$],
       ),
-      [`IMF_1.mat`], [1.7750], [2.2491], [2.7086], [3.2103], [3.7157], [4.2578], [4.7511], [Chaotic (Deterministic Chaos)],
-      [`IMF_2.mat`], [1.9160], [2.2545], [2.5356], [2.7806], [3.0716], [3.2206], [3.4551], [Chaotic (Deterministic Chaos)],
-      [`IMF_3.mat`], [1.8357], [1.9064], [1.9733], [2.0934], [2.2050], [2.2917], [2.3822], [Chaotic (Deterministic Chaos)],
-      [`IMF_4.mat`], [1.5845], [1.7361], [1.8060], [1.8520], [1.8976], [1.9433], [1.9405], [Chaotic (Deterministic Chaos)],
-      [`IMF_5.mat`], [1.3163], [1.4298], [1.5092], [1.6351], [1.6892], [1.7175], [1.7411], [Chaotic (Deterministic Chaos)],
-      [`IMF_6.mat`], [1.1042], [1.2291], [1.2834], [1.3332], [1.4115], [1.4361], [1.4747], [Chaotic (Deterministic Chaos)],
-      [`IMF_7.mat`], [1.0255], [1.0656], [1.1011], [1.1564], [1.1565], [1.2046], [1.2063], [Chaotic (Deterministic Chaos)],
-      [`IMF_8.mat`], [0.9688], [0.9804], [0.9927], [1.0056], [1.0139], [1.0263], [1.0580], [Chaotic (Deterministic Chaos)],
-      [`IMF_9.mat`], [0.8287], [0.8298], [0.8399], [0.8430], [0.8503], [0.8537], [0.8582], [Deterministic Regular (1D Periodic / Trend)],
-      [`IMF_10.mat`], [0.8991], [0.9008], [0.9025], [0.9069], [0.9069], [0.9075], [0.9084], [Deterministic Regular (1D Periodic / Trend)],
-      [`IMF_frac_alea_2.mat`], [1.8882], [2.7148], [3.4541], [4.1162], [4.7309], [5.3553], [5.9842], [Random / Stochastic Noise],
-      [`residual.mat`], [0.8371], [0.8364], [0.8399], [0.8426], [0.8402], [0.8385], [0.8432], [Deterministic Regular (1D Periodic / Trend)],
+      [`IMF_1.mat`],
+      [1.7750],
+      [2.2491],
+      [2.7086],
+      [3.2103],
+      [3.7157],
+      [4.2578],
+      [4.7511],
+      [Chaotic (Deterministic Chaos)],
+
+      [`IMF_2.mat`],
+      [1.9160],
+      [2.2545],
+      [2.5356],
+      [2.7806],
+      [3.0716],
+      [3.2206],
+      [3.4551],
+      [Chaotic (Deterministic Chaos)],
+
+      [`IMF_3.mat`],
+      [1.8357],
+      [1.9064],
+      [1.9733],
+      [2.0934],
+      [2.2050],
+      [2.2917],
+      [2.3822],
+      [Chaotic (Deterministic Chaos)],
+
+      [`IMF_4.mat`],
+      [1.5845],
+      [1.7361],
+      [1.8060],
+      [1.8520],
+      [1.8976],
+      [1.9433],
+      [1.9405],
+      [Chaotic (Deterministic Chaos)],
+
+      [`IMF_5.mat`],
+      [1.3163],
+      [1.4298],
+      [1.5092],
+      [1.6351],
+      [1.6892],
+      [1.7175],
+      [1.7411],
+      [Chaotic (Deterministic Chaos)],
+
+      [`IMF_6.mat`],
+      [1.1042],
+      [1.2291],
+      [1.2834],
+      [1.3332],
+      [1.4115],
+      [1.4361],
+      [1.4747],
+      [Chaotic (Deterministic Chaos)],
+
+      [`IMF_7.mat`],
+      [1.0255],
+      [1.0656],
+      [1.1011],
+      [1.1564],
+      [1.1565],
+      [1.2046],
+      [1.2063],
+      [Chaotic (Deterministic Chaos)],
+
+      [`IMF_8.mat`],
+      [0.9688],
+      [0.9804],
+      [0.9927],
+      [1.0056],
+      [1.0139],
+      [1.0263],
+      [1.0580],
+      [Chaotic (Deterministic Chaos)],
+
+      [`IMF_9.mat`],
+      [0.8287],
+      [0.8298],
+      [0.8399],
+      [0.8430],
+      [0.8503],
+      [0.8537],
+      [0.8582],
+      [Deterministic Regular (1D Periodic / Trend)],
+
+      [`IMF_10.mat`],
+      [0.8991],
+      [0.9008],
+      [0.9025],
+      [0.9069],
+      [0.9069],
+      [0.9075],
+      [0.9084],
+      [Deterministic Regular (1D Periodic / Trend)],
+
+      [`IMF_frac_alea_2.mat`],
+      [1.8882],
+      [2.7148],
+      [3.4541],
+      [4.1162],
+      [4.7309],
+      [5.3553],
+      [5.9842],
+      [Random / Stochastic Noise],
+
+      [`residual.mat`],
+      [0.8371],
+      [0.8364],
+      [0.8399],
+      [0.8426],
+      [0.8402],
+      [0.8385],
+      [0.8432],
+      [Deterministic Regular (1D Periodic / Trend)],
     )
   },
   caption: [Evolution of the correlation dimension $D_2$ across embedding dimensions $m in [2, 8]$ and resulting signal classifications.],
@@ -824,13 +975,24 @@ To give a new and simple way to generate unpredictable cryptographic keys
 2. Apply a decomposition: for now we only used Empirical Mode Decomposition (EMD) because it is simple and complete (we can fully recover the original signal)
 3. We now need to characterize the elements of the EMD to prove that we obtained chaotic sub-signals. There are different criterias:
 
- 3.1 `runtest` : as shown before, `runstest` is a reliable MATLAB function to detect the randomness of a signal, with a given trust interval.
+  3.1 `runtest` : as shown before, `runstest` is a reliable MATLAB function to detect the randomness of a signal, with a given trust interval.
 
- 3.2 As the sub-components {$L_k$} cannot be random, they are rather deterministic or chaotic. We now need to measure the efficiency of different tools to complete the characterization. Good candidates are :
- - Autocorrelation : A chaotic signal is not correlated.
- - Phase-space (2D and maybe 3D): showing the existence of chaotic behavior as well as attractor is a very good sign of chaoticity.
- - HxC plane: an other visual way to decide between chaotic and deterministic behavior
- - Lyapunov exponent: obivous metric to detect chaotic behavior, it nevertheless requires a sampling frequency difficult to detect after the decomposition that implies interpolation. Severals techniques have to be tested to bypass this limit:
-  - Using only the sign of the `LyapunovExponent`MATLAB function: as we just need a boolean attribution, getting the sign is enought to chose between deterministic and chaotic #highlight(fill:yellow)[Needs to be demonstrate that the sign is still right]
-  - Using the `chaostest` function from Dr. Bensaïda: By applying A LOT of maths and a small neural network, the algorithm is able to compute the Lyapnuov Exponent without the sampling frequency of the input. Nevertheless, it appears that it didn't work that much in our case. Parameters need probably a fine tuning but the idea of this work is also to keep the parameters set as small as possible. #highlight(fill:yellow)[Nevertheless, we can try to implement a simpler version of this approach using dedicated tools like PyTorch lib rather then MATLAB hardcoding]
- - `deterministic test`: function from a previous work #highlight[To be tested]
+  3.2 As the sub-components {$L_k$} cannot be random, they are rather deterministic or chaotic. We now need to measure the efficiency of different tools to complete the characterization. Good candidates are :
+  - Autocorrelation : A chaotic signal is not correlated.
+  - Phase-space (2D and maybe 3D): showing the existence of chaotic behavior as well as attractor is a very good sign of chaoticity.
+  - HxC plane: an other visual way to decide between chaotic and deterministic behavior
+  - Lyapunov exponent: obivous metric to detect chaotic behavior, it nevertheless requires a sampling frequency difficult to detect after the decomposition that implies interpolation. Severals techniques have to be tested to bypass this limit:
+    - Using only the sign of the `LyapunovExponent`MATLAB function: as we just need a boolean attribution, getting the sign is enought to chose between deterministic and chaotic #highlight(fill: yellow)[Needs to be demonstrate that the sign is still right]
+    - Using the `chaostest` function from Dr. Bensaïda: By applying A LOT of maths and a small neural network, the algorithm is able to compute the Lyapnuov Exponent without the sampling frequency of the input. Nevertheless, it appears that it didn't work that much in our case. Parameters need probably a fine tuning but the idea of this work is also to keep the parameters set as small as possible. #highlight(fill: yellow)[Nevertheless, we can try to implement a simpler version of this approach using dedicated tools like PyTorch lib rather then MATLAB hardcoding]
+  - `deterministic test`: function from a previous work #highlight[To be tested]
+
+  == Final framework
+  After many tests, we offer the following framework to analyse the components of the decomposition of random signals:
+  - Apply the runtest -> To test the stochasticity of the component
+  - Apply the detertest -> To test the determinism of the component (can be chaotic or not)
+  - Compute the correlation dimension -> To test the chaoticity of the component
+  - Place the component on the complexity-entropy plane to visually validate the supposed behavior
+- Approximate the largest lyapunov (LLE) exponent with the FNN approach -> To corroborate the chaoticity of the component
+- Test the sign of the LLE with un-tuned Rosenstein approahc -> To confirm the trend
+
+= Results for the Empirical Mode Decomposition (EMD)
