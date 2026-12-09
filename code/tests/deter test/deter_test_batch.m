@@ -42,7 +42,7 @@ for k = 1:num_files
     x = x(:);
 
     % Call the original determinism test function
-    % NOTE: Ensure deter_test_2.m is in your MATLAB path.
+    % NOTE: Ensure deter_test_3.m is in your MATLAB path.
     DET = deter_test_3(x,m,tau,eps);
 
     % Store the results
