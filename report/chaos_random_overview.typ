@@ -59,7 +59,7 @@
     Finding chaos in randomness
   ]
 ]
-
+#import "@preview/diverential:0.3.0": *
 #outline()
 
 = Introduction
@@ -73,8 +73,136 @@
 
 = Decomposition methods
 
-== EMD
-[explanations on how it works]
+== Empirical Mode Decomposition (EMD)
+
+== Theory
+Apply for: non stationary and nonlinear data
+
+Each component stays in the time domain and is the same lenght as the original signal.
+
+=== The decomposition
+- Same idea as the Fourier or Wavelet Transform
+- Perfect reconstruction with finite number of components
+- Each component is called an Intrinsic Mode Function (IMF). They are locally orthogonal and a simple oscillatory mode.
+- The first IMF carries the most oscillating component 
+
+An IMF $c(t)$ is a function that admits a well-behaved Hilbert transform (yielding a physically meaningful instantaneous frequency $omega(t)=dv(phi(t),t)$
+
+To guarante this, $c(t)$ must satisfy two conditions over its domain [t_0,t_N]:
+1. Extrema and zero-crossing balance: The number of local extrema $N_("ext")$ (total of local maxima and local minima) and the number of zero-crossings $N_("zc")$ must either be equal or differ by at most one: $|N_("ext")-N_("zc")| <= 1$
+
+2. Local zero-mean symmetry: At every instant $t$, the mean of the upper envelope $e_("max")(t)$ (interpolating the local maxima) and the lower envelope $e_("min")(t)$ (interpolating the local minima) is zero: $m(t) = (e_"max" (t) - e_"min" (t))/2 ) 0 forall t$
+
+The procedure of extracting an IMF is called sifting. The sifting process is as follows:
+- Identify all the local extrema in the test data
+- Connect all the local maxima by a *cubic spline line* as the upper envelope
+- Repeat the procedure for the local minima to produce the lower envelope
+
+The upper and lower envelopes should cover all the data between them. Their mean is noted $m_1$. The difference between the data and $m_1$ is the first component $h_1$:
+$ X(t) - m_1 = h_1 $ 
+
+Ideally, $h_1$ should satisfy the definition of an IMF, since the construction of $h_1$ described above should have made it symmetric and having all maxima positive and all minima negative. After the first round of sifting, a crest may become a local maximum. New extrema generated in this way actually reveal the proper modes lost in the initial examination. 
+
+In the subsequent sifting process, $h_1$ can only be treated as a proto-IMF. In the next step, $h_1$ is treated as data:
+$ h_1 - m_11 = h_11 $
+
+After repeated sifting up to $k$-times, $h_1$ becomes an IMF, that is $h_(1(k-1))-m_(1k) = h_(1k)$
+
+Then, $h_1k$ is designated as the first IMF component of the data:
+$ c_1 = h_1k $
+
+Stoppage criteria of the sifting process:
+- *Standard deviation*
+- *S-number criterion*
+- *Threshold method*
+- *Energy differenece tracking*
+
+Overall, $c_1$ should contain the finest scale or the shortest period component of the signal. We can, then, separate $c_1$ from the rest of the data by $X(t)-c_1=r_1$.Since the residue, $r_1$, still contains longer period variations in the data, it is treated as the new data and subjected to the same sifting process as described above.
+
+This procedure can be repeated for all the subsequent $r_j$ and the result is $r_(n-1)-c_n=r_n$
+
+The sifting process finally stops when the residue $r_n$ becomes a monotonic function from which no more IMF can be extracted. From the above equations, we can induce that
+$ X(t) = sum c_j + r_n $
+
+Thus, a decomposition of the data into n_empirical modes is achieved.
+
+=== Dyadic Filter-Bank Behavior on Broadband Noise
+As shown by Flandrin, Rilling & Gonçalvès (2004), when EMD is applied to fractional Gaussian noise (fGn) or white noise, it behaves spontaneously like a dyadic wavelet filter bank:
+- Each successive IMF $c_(k+1) (t)$ has roughly halt the mean frequency of $c_k (t)$: $f_(k+1) "env" = f_k /2$
+
+
+=== Hilbert Spectral Analysis (HSA)
+The HSA is a method for examining each IMF's instantaneous frequency, defined as "as the time derivative of the signal's phase angle.":
+$ phi(t) = arg(s(t)) $ then instantaneous frequency is defined as as the time derivative of the signal's phase angle
+$ f(t) = 1/(2pi) omega(t) = 1/(2pi) dv(phi(t),t) $
+
+Having obtained the intrinsic mode function components, the instantaneous frequency can be computed using the Hilbert transform. After performing the Hilbert transform on each IMF component, the original data can be expressed as the real part, Real, in the following form:
+
+$ X(t) = "Real" sum a_j (t)exp(i integral w_j (t) "dt") $
+
+Once $c_k (t)$ is extracted, its analytic signal $z_k (t)$ is formed via the Hilbert transform $H$:
+$ z_k (t) = c_k (t) + i H(c_k (t)) = A_k (t) exp(i phi_k (t)),
+
+H(c_k (t)) = 1/pi P.V. integral(-inf,inf) (c_k(tau))/(t-tau) d tau $
+yielding the instantaneous $A_k (t)=sqrt(c_k (t)² +H(c_k (t))²)$ and instantaneous frequency $omega_k (t)= dv(phi_k (t),t)$ which together form the time-frequency-energy Hilbert-Huang Spectrum $H(omega,t)$
+
+=== Mathematical Properties of IMFs That Govern LLE Estimation
+
+==== Dyadic Timescale Scaling & Takens' Delay Collapse
+
+By the Flandrin–Rilling–Gonçalvès filter-bank property, EMD partitions a broadband signal $x(t)$ of length $T$ into modes $c_k(t)$ whose characteristic frequencies decay roughly dyadically:
+
+$ overline(f)_k approx overline(f)_1 / 2^(k-1) ==> overline(P)_k approx 2^(k-1) overline(P)_1 $
+
+When reconstructing a state vector $bold(y)_t = [c_k(t), c_k(t - d L), dots, c_k(t - (m - 1) d L)]^top in RR^m$ with decimation $d$ and lag $L$:
+
+- The *delay angle* per lag step on an oscillation of period $overline(P)_k$ is $Delta phi = (2 pi d L) / overline(P)_k$.
+- If $d = 1$ and $L in {1, dots, 5}$ on higher-order IMFs ($k >= 3$), then $Delta phi << 1$, so $c_k(t - i d L) approx c_k(t) - i d L dot(c)_k(t)$. All embedded points collapse onto a thin 1-D diagonal manifold in $RR^m$.
+- *Consequence for the Jacobian:* Along a collapsed diagonal, variations transverse to the trajectory are pure numerical/spline residual, while the neural network learns a local Taylor interpolant $f(bold(y)_t) approx y_(t,0) + cal(O)(d L)$. Its companion matrix Jacobian has eigenvalues clustered on the unit circle ($|mu_i| approx 1$), forcing $lambda_"step" = lim_(K -> oo) 1/K sum_(t=1)^K ln |R_(00)(t)| approx 0$ (or slightly negative due to $L^2$ shrinkage).
+- *Optimal unfolding condition:* To make the coordinates orthogonal ($EE[c_k(t) c_k(t - d L)] approx 0$), the effective delay must match a quarter-period:
+
+$ d dot L_"opt" approx tau_k^* approx overline(P)_k / 4 $
+
+==== Smoothness Bias in Global Relative NMSE Screening
+
+In `NLS_consensus.py`, Screening 1a filters configurations globally across all $(L, m, q)$ via:
+
+$ "NMSE"_"val"(L, m, q) <= max("nmse_rel" dot min_(L', m', q') "NMSE"_"val"(L', m', q'), "nmse_floor") $
+
+Because each IMF $c_k(t)$ is constructed by subtracting $C^2$ cubic splines, $c_k in C^2$ is locally smooth. For a smooth trajectory with curvature $kappa$, the one-step Taylor prediction error scales with the step size $Delta t_"eff" = d L Delta t$ as:
+
+$ "NMSE"_"val"(L) prop (d L)^(2 p) + sigma_"noise"^2 $
+
+When $d$ is too small, $min "NMSE"_"val"$ occurs at $L = 1$ ($tilde 10^(-6)$), and the multiplicative bound $"nmse_rel" dot "NMSE"_"val"(L = 1)$ eliminates every $L > 1$ configuration before DLC or consensus ever runs. Rescaling $d approx tau_k^* / 2$ equalizes the dynamical step across IMFs so $L in {1, 2, 3}$ spans the true folding timescale.
+
+==== Invariance of $lambda$ Under Smooth Diffeomorphisms vs. Band-Pass Filtering
+
+By Oseledets' multiplicative ergodic theorem, the Lyapunov spectrum ${lambda_1 >= lambda_2 >= dots >= lambda_m}$ is invariant under smooth diffeomorphisms $Phi: cal(M) -> Phi(cal(M))$ of the attractor:
+
+$ lambda_i (Phi compose F compose Phi^(-1)) = lambda_i (F) $
+
+However, EMD is not a diffeomorphism—it is a nonlinear, data-adaptive *band-pass filter*:
+
+- *Chaotic broadband systems* (e.g., Lorenz, Rössler) spread their unstable manifold across a continuous frequency band. Filtering out high or low frequencies projects the dynamics onto a sub-band; if the positive Lyapunov exponent is driven by cross-scale coupling (e.g., fast stretching + slow reinjection), isolating a single narrowband IMF can reduce or destroy the apparent divergence rate.
+- *Noise-dominated first IMFs ($c_1$):* Because EMD sifts out the highest-frequency extrema first, $c_1(t)$ absorbs almost all additive broadband/measurement noise. For $c_1(t) = s_1(t) + eta(t)$ with low SNR, the conditional expectation $EE[c_1(t) | bold(y)_(t-1)]$ contracts toward zero, yielding $"NMSE"_"val" gt.approx 0.5$, $"DLC" approx 1$, and strictly contractive Jacobians ($lambda < 0$).
+
+==== The $q = 1$ Quasi-Linear Oscillator Trap
+
+With $q = 1$ hidden neuron, the fitted map is:
+
+$ f(bold(y)) = alpha_0 + alpha_1 tanh(beta_0 + bold(beta)^top bold(y)) $
+
+Because $tanh(dot)$ is strictly monotonic and maps $RR -> (-1, 1)$ without folding, a $q = 1$ map cannot create the stretching-and-folding topology (horseshoe map) required for chaos. When a narrowband IMF oscillates quasi-periodically, the parsimony rule in `NLS_consensus.py` (`min n_par`) selects $q = 1$ ($p = m + 3$), locking $lambda_"phy" <= 0$.
+
+==== Absolute Consensus Tolerance Scaling with $tau = "dt" dot d$
+
+In `NLS_consensus.py`, the consensus gate checks:
+
+$ |lambda_("phy", i) - lambda_("phy", j)| <= "consensus_tol" quad ("default" 0.05 "time"^(-1)) $
+
+Since $lambda_"phy" = lambda_"step" / (L dot "dt" dot d)$, changing $d$ (or $"dt"$) rescales $lambda_"phy"$ inversely with $tau = "dt" dot d$. A fixed `consensus_tol = 0.05` in raw sample units ($"dt" = 1$) corresponds to $0.05 times tau$ per step: for large $tau$ it becomes overly permissive (lumping $lambda < 0$ and $lambda > 0$ into one cluster, as happened on `IMF_4` with range `[-0.040, +0.007]`), whereas for small $"dt"$ (e.g., $"dt" = 0.02$) it becomes overly strict.
+
+== MATLAB implementation
 
 IMF = Intrinsic Mode Function
 
