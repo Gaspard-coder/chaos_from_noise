@@ -1,24 +1,23 @@
-function plot_multiple_HXC_cached(m, t, data_folder)
+function [results, fig_handle] = plot_multiple_HXC_cached(m, t, data_folder)
 % =========================================================================
 % Plots the Complexity-Entropy plane for time series in data_folder.
 % Uses pre-computed or cached theoretical bounds for dimension m.
 % =========================================================================
 
-%Load or compute theoretical bounds
+% Load or compute theoretical bounds
 [H_max, C_max, H_min, C_min] = get_theoretical_bounds(m);
 
-%Find .mat files starting with IMF
-% file_pattern = fullfile(data_folder, 'IMF*.mat');
+% Find .mat files
 file_pattern = fullfile(data_folder, '*.mat');
 file_list = dir(file_pattern);
 num_files = length(file_list);
 
 if num_files == 0
-    error('No .mat files starting with "IMF" found in directory: %s', data_folder);
+    error('No .mat files found in directory: %s', data_folder);
 end
 
-H_values = zeros(num_files, 1);
-C_values = zeros(num_files, 1);
+H_values = nan(num_files, 1);
+C_values = nan(num_files, 1);
 file_names = cell(num_files, 1);
 
 fprintf('Processing %d files...\n', num_files);
@@ -44,8 +43,12 @@ for k = 1:num_files
     fprintf('File: %-20s | H: %.4f | C: %.4f\n', filename, pe, Comp_JS);
 end
 
+% Compile results table
+results = table(file_names, H_values, C_values, ...
+    'VariableNames', {'FileName', 'H', 'C'});
+
 % Plotting
-figure('Name', 'Complexity-Entropy Plane with Theoretical Bounds', ...
+fig_handle = figure('Name', 'Complexity-Entropy Plane with Theoretical Bounds', ...
     'Color', 'w', 'Position', [100, 100, 850, 650]);
 hold on; grid on;
 
@@ -73,7 +76,7 @@ title(sprintf('Complexity-Entropy Plane (m = %d, t = %d)', m, t), ...
     'FontSize', 14, 'FontWeight', 'bold');
 
 xlim([0 1]);
-max_c = max([C_max(:); C_values(:)]);
+max_c = max([C_max(:); C_values(:)], [], 'omitnan');
 ylim([0 max_c * 1.1]);
 legend([h_cmax; h_cmin; data_handles], 'Interpreter', 'none', 'Location', 'northeastoutside');
 hold off;

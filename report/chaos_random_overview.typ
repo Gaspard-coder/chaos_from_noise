@@ -986,12 +986,12 @@ To give a new and simple way to generate unpredictable cryptographic keys
     - Using the `chaostest` function from Dr. Bensaïda: By applying A LOT of maths and a small neural network, the algorithm is able to compute the Lyapnuov Exponent without the sampling frequency of the input. Nevertheless, it appears that it didn't work that much in our case. Parameters need probably a fine tuning but the idea of this work is also to keep the parameters set as small as possible. #highlight(fill: yellow)[Nevertheless, we can try to implement a simpler version of this approach using dedicated tools like PyTorch lib rather then MATLAB hardcoding]
   - `deterministic test`: function from a previous work #highlight[To be tested]
 
-  == Final framework
-  After many tests, we offer the following framework to analyse the components of the decomposition of random signals:
-  - Apply the runtest -> To test the stochasticity of the component
-  - Apply the detertest -> To test the determinism of the component (can be chaotic or not)
-  - Compute the correlation dimension -> To test the chaoticity of the component
-  - Place the component on the complexity-entropy plane to visually validate the supposed behavior
+== Final framework
+After many tests, we offer the following framework to analyse the components of the decomposition of random signals:
+- Apply the runtest -> To test the stochasticity of the component
+- Apply the detertest -> To test the determinism of the component (can be chaotic or not)
+- Compute the correlation dimension -> To test the chaoticity of the component
+- Place the component on the complexity-entropy plane to visually validate the supposed behavior
 - Approximate the largest lyapunov (LLE) exponent with the FNN approach -> To corroborate the chaoticity of the component
 - Test the sign of the LLE with un-tuned Rosenstein approahc -> To confirm the trend
 

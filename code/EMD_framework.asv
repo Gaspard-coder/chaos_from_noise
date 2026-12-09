@@ -1,0 +1,42 @@
+function results = EMD_framework(folder_input,folder_output)
+
+% Runtest with test_rd.m
+alpha_runtest=0.05;
+runtest_results = test_rd(folder_input,alpha=alpha_runtest);
+
+% Detertest with deter_test_batch.m
+m_detertest = 6;
+tau_detertest = 1;
+epsilon_detertest = 0.01;
+detertest_results = deter_test_batch(folder_input,m_detertest,t_detertest,epsilon_detertest);
+
+% Correlation dimension with cor_dim_v2.m and cor_dim_batch_v2.m
+m_max_correlation_dim = 8;
+tau_correlation_dim = 1;
+correlation_dimension_results = cor_dim_batch_v2(folderpath,m_max_correlation_dim,t_correlation_dim);
+
+% Complexity-Entropy plane vizualisation with plot_multiplel_HXC_cached.m
+m_HXC = 6;
+tau_HXC=1;
+HXC_results = plot_multiple_HXC_cached(m_HXC,tau_HXC,folder_input);
+
+% Approximate the Largest Lyapunov Exponent (LLE) wit the FNN approach
+% with LP_FNN.m and estimateLyapunov.m
+MaxLag_FNN = 5;
+MaxDim_FNN = 6;
+LP_FNN_results = LP_FNN(folder_input,MaxLag=MaxLag_FNN,MaxDim=MaxDim_FNN);
+
+% Compute the raw Lyapunov exponent with lyapunov_exponent.m
+for file in folder_input
+raw_LP_results = lyapunov_exponent(file,1);
+
+% Summarize all the value in results and present it in a .csv
+results = runtest_results + detertest_results + correlation_dimension_results + HXC_results + LP_FNN_results + raw_LP_results;
+
+% I want the result in the csv presentend as :
+% Name of the origin of the folder
+% Signal | runstest (H,P,N_runs) with alpha = alpha_runtest |  detertest
+% (DET,classification) with (m =
+% m_detertest,tau=tau_detertest,epsilon=epsilon_detertest) | (H,C) with (m
+% = m_HXC , tau = tau_HXC) | LLE_FNN with (MaxLag = MaxLag_FNN,MaxDim =
+% MaxDim_
