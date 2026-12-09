@@ -103,7 +103,7 @@ if isempty(m)
 end
 m = max(m, 2); % Enforce minimum embedding dimension of 2
 
-%% 4. Rosenstein's Divergence Calculation with Theiler Window
+%% 4. Rosenstein's Divergence Calculation with Theiler Window (Memory-Safe)
 theilerWindow = max(10, 3 * tau);
 maxSteps      = max(30, 5 * tau);
 
@@ -118,30 +118,44 @@ end
 X = x((1:M)' + (0:m-1) * tau);
 XValid = X(1:MValid, :);
 
-% Compute full pairwise distance matrix for valid initial points [MValid x MValid]
-distFull = computePairwiseDist(XValid, XValid);
+% Find nearest neighbor outside Theiler window in row blocks (caps RAM ~50 MB)
+sqX   = sum(XValid.^2, 2);
+dMin2 = inf(MValid, 1);
+nnIdx = zeros(MValid, 1);
 
-% Apply Theiler window mask using Toeplitz structure (excludes |i - j| <= theilerWindow)
-idxVec = 1:MValid;
-theilerMask = abs(idxVec' - idxVec) <= theilerWindow;
-distFull(theilerMask) = inf;
+% Choose block size so each chunk is <= ~50 MB
+blockSize = max(64, min(1024, floor(6.25e6 / max(1, MValid))));
+colIdx    = 1:MValid;
 
-[dMin, nnIdx] = min(distFull, [], 2);
-validPairs = find(dMin > 0 & isfinite(dMin));
+for rStart = 1:blockSize:MValid
+    rEnd = min(rStart + blockSize - 1, MValid);
+    rows = (rStart:rEnd)';
 
-% Vectorized tracking of trajectory divergence across all steps k = 0:maxSteps
-nValid = length(validPairs);
-divergence = NaN(nValid, maxSteps + 1);
+    % Squared Euclidean distances for current block [block x MValid]
+    D2 = max(0, sqX(rows) + sqX' - 2 * (XValid(rows, :) * XValid'));
 
-for k = 0:maxSteps
-    diffVec = X(validPairs + k, :) - X(nnIdx(validPairs) + k, :);
-    dk = sqrt(sum(diffVec.^2, 2));
-    posMask = dk > 0;
-    divergence(posMask, k + 1) = log(dk(posMask));
+    % Apply Theiler window mask only to this small block
+    D2(abs(rows - colIdx) <= theilerWindow) = inf;
+
+    [dMin2(rows), nnIdx(rows)] = min(D2, [], 2);
 end
 
-y_k   = mean(divergence, 1, 'omitnan');
+validPairs = find(dMin2 > 0 & isfinite(dMin2));
+
+% Stream mean log-divergence per step (avoids allocating [nValid x maxSteps])
 steps = 0:maxSteps;
+y_k   = NaN(1, maxSteps + 1);
+nnValid = nnIdx(validPairs);
+
+for k = 0:maxSteps
+    diffVec = X(validPairs + k, :) - X(nnValid + k, :);
+    dk2 = sum(diffVec.^2, 2);
+    posMask = dk2 > 0;
+    if any(posMask)
+        % 0.5 * log(dk^2) == log(dk), avoids sqrt
+        y_k(k + 1) = 0.5 * mean(log(dk2(posMask)));
+    end
+end
 
 %% 5. Linear Regression over Initial Scaling Region
 kStart = 1;

@@ -1,4 +1,4 @@
-function [D2_vals, classification] = cor_dim_v2(x, m_max, tau)
+function [D2_vals, classification] = cor_dim_v2(x, m_max, tau, do_plot)
 % COR_DIM Computes the correlation dimension across embedding dimensions
 % m = 2:m_max and classifies the signal as Chaotic, Deterministic, or Random.
 %
@@ -11,6 +11,10 @@ function [D2_vals, classification] = cor_dim_v2(x, m_max, tau)
 x = double(x(:));
 x = x(~isnan(x));
 N = length(x);
+
+if nargin < 4 || isempty(do_plot)
+    do_plot = true;
+end
 
 if m_max < 6
     error('m_max should be at least 6 (recommend 9-10) to reliably detect saturation.');
@@ -62,16 +66,25 @@ for idx = 1:num_m
         X(:, j) = x(1 + (j - 1)*tau : N_m + (j - 1)*tau);
     end
 
-    % 2. Pairwise Euclidean Distances with Theiler Window
+    % 2. Pairwise Euclidean Distances with Theiler Window (no N_m x N_m matrix)
     D = pdist(X, 'euclidean');
-    [row, col] = find(tril(true(N_m), -1));
-    D = D((row - col) > theiler_W);
+    M = numel(D);
+    keep = true(1, M);
+    pos = 1;
+    for i = 1:(N_m - 1)
+        block_len = N_m - i;
+        drop_len  = min(theiler_W, block_len);
+        keep(pos : pos + drop_len - 1) = false;
+        pos = pos + block_len;
+    end
+    D = D(keep);
     D = D(D > 0);
 
-    % 3. Correlation Integral C(r)
+    % 3. Correlation Integral C(r) in a single pass (exact equivalent of D <= r)
     r = logspace(log10(min(D)), log10(max(D)), 60);
-    total_pairs = length(D);
-    Cr = arrayfun(@(rad) sum(D <= rad) / total_pairs, r);
+    total_pairs = numel(D);
+    edges = [-inf, r + eps(r)];
+    Cr = cumsum(histcounts(D, edges)) / total_pairs;
 
     valid = Cr > 0;
     log_r = log(r(valid));

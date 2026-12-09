@@ -12,7 +12,7 @@ function results_table = cor_dim_batch_v2(folderpath, m_max, tau)
 
 % Find all .mat files in the specified folder
 file_pattern = fullfile(folderpath, '*.mat');
-mat_files = dir(file_pattern);
+mat_files = sort_files_natural(dir(file_pattern));
 num_files = length(mat_files);
 
 if num_files == 0
@@ -58,7 +58,7 @@ for k = 1:num_files
             set(0, 'DefaultFigureVisible', 'off');
 
             % Call the provided cor_dim function
-            [~, class_result] = cor_dim_v2(x, m_max, tau);
+            [~, class_result] = cor_dim_v2(x, m_max, tau, false);
 
             % Restore figure visibility
             set(0, 'DefaultFigureVisible', 'on');
@@ -89,4 +89,13 @@ results_table = table(file_names, classifications, ...
 
 % Optional: Display the final table in the command window
 disp(results_table);
+end
+
+%% Helper function: reorder the IMFs
+function files = sort_files_natural(files)
+% Sorts a dir() struct array in natural numerical order (e.g., IMF_1, IMF_2, ..., IMF_10)
+names = {files.name};
+padded = regexprep(names, '(\d+)', '${sprintf(''%010d'', str2double($1))}');
+[~, order] = sort(padded);
+files = files(order);
 end

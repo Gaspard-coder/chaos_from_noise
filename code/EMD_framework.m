@@ -24,7 +24,7 @@ if isempty(origin_folder_name)
     origin_folder_name = clean_input_path;
 end
 
-mat_files = dir(fullfile(folder_input, '*.mat'));
+mat_files = sort_files_natural(dir(fullfile(folder_input, '*.mat')));
 num_files = numel(mat_files);
 if num_files == 0
     error('No .mat files found in input folder: %s', folder_input);
@@ -246,4 +246,13 @@ fprintf('  HxC Plane Plot Saved    : %s\n', hxc_plot_path);
 fprintf('--------------------------------------------------------------------\n');
 disp(results);
 fprintf('====================================================================\n\n');
+end
+
+%% Helper function: reorder the IMFs
+function files = sort_files_natural(files)
+% Sorts a dir() struct array in natural numerical order (e.g., IMF_1, IMF_2, ..., IMF_10)
+names = {files.name};
+padded = regexprep(names, '(\d+)', '${sprintf(''%010d'', str2double($1))}');
+[~, order] = sort(padded);
+files = files(order);
 end

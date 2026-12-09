@@ -38,7 +38,7 @@ if options.Recursive
 else
     matFiles = dir(fullfile(folderpath, '*.mat'));
 end
-
+matFiles = sort_files_natural(matFiles);
 nFiles = numel(matFiles);
 if nFiles == 0
     warning('No .mat files found in: %s', folderpath);
@@ -134,4 +134,13 @@ if ~isnumeric(raw) || ~isvector(raw)
 end
 
 x = double(raw(:)); % Ensure column vector of doubles
+end
+
+%% Helper function: reorder the IMFs
+function files = sort_files_natural(files)
+% Sorts a dir() struct array in natural numerical order (e.g., IMF_1, IMF_2, ..., IMF_10)
+names = {files.name};
+padded = regexprep(names, '(\d+)', '${sprintf(''%010d'', str2double($1))}');
+[~, order] = sort(padded);
+files = files(order);
 end
