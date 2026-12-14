@@ -1,0 +1,159 @@
+Origin Folderfrac_alea_EMD_1Average results
+Signalrunstest (H; P; N_runs) [alpha = 0.05]detertest (DET; classification) [m = 6; tau = 1; epsilon = 0.0100]cor_dim classification [m_max = 8; tau = 1]H [m = 6; tau = 1]C [m = 6; tau = 1]LLE_FNN [MaxLag = 5; MaxDim = 6]raw_LPSignalrunstest_avg (H; P; N_runs) [alpha = 0.05]detertest_avg (DET; classification) [m = 6; tau = 1; epsilon = 0.0100]cor_dim classification [m_max = 8; tau = 1]H_avg  [m = 6; tau = 1]H_stdC_avg [m = 6; tau = 1]C_stdLLE_FNN_avg [MaxLag = 5; MaxDim = 6]LLE_FNN_stdraw_LP_avgraw_LP_std
+
+IMF_1.mat(1, 0.0000, 6743)(20.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.95450.10660.1110110.23247IMF_1.mat(10 H1,0 H0 ; 0.0000 ; 6762)(15.763%, Random/Noisy)10/10 Chaotic (Deterministic Chaos)0.95382.23272727272731E-060.10799.96363636363636E-060.11046.06861196363636E-060.2349496363636367.66423025454544E-06
+IMF_2.mat(1, 0.0000, 2698)(49.39%, Deterministic)Chaotic (Deterministic Chaos)0.62970.43830.1432720.374647IMF_2.mat(10 H1, 0 H0; 0.0000; 2737)(51.23%, Deterministic)10/10 Chaotic (Deterministic Chaos)0.63972.57267272727272E-050.43897.80545454545439E-070.14431.14795160181818E-050.3722226363636361.64764610545454E-05
+IMF_3.mat(1, 0.0000, 1130)(84.42%, Deterministic)Chaotic (Deterministic Chaos)0.3830.33920.146960.593735IMF_3.mat(10 H1, 0 H0; 0.0000; 1144.10)(84.37%, Deterministic)10/10 Chaotic (Deterministic Chaos)0.38361.20616363636364E-050.34007.86472727272725E-060.14150.0002698408862727270.5942262727272738.77417381818189E-06
+IMF_4.mat(1, 0.0000, 476)(96.56%, Deterministic)Chaotic (Deterministic Chaos)0.24610.22820.3330420.574255IMF_4.mat(10 H1, 0 H0; 0.0000; 473.50)(96.60%, Deterministic)10/10 Chaotic (Deterministic Chaos)0.24634.2187272727273E-060.22832.82618181818182E-060.33593.46851640000003E-060.5782960909090919.09741229090911E-06
+IMF_5.mat(1, 0.0000, 204)(97.76%, Deterministic)Chaotic (Deterministic Chaos)0.17570.16680.2872360.435176IMF_5.mat(10 H1, 0 H0; 0.0000; 198.90)(97.80%, Deterministic)10/10 Chaotic (Deterministic Chaos)0.17403.6889090909091E-060.16542.43072727272728E-060.28572.29620100181818E-050.4289873636363640.000102997111854545
+IMF_6.mat(1, 0.0000, 86)(98.28%, Deterministic)Chaotic (Deterministic Chaos)0.13890.13420.2138470.338032IMF_6.mat(10 H1, 0 H0; 0.0000; 82.50)(98.39%, Deterministic)10/10 Chaotic (Deterministic Chaos)0.13762.97854545454546E-060.13292.26672727272728E-060.21504.77742267272726E-060.3382525454545461.79290516727272E-05
+IMF_7.mat(1, 0.0000, 34)(99.45%, Deterministic)Chaotic (Deterministic Chaos)0.11980.1170.19670.326841IMF_7.mat(10 H1, 0 H0; 0.0000; 35.20)(99.53%, Deterministic)10/10 Chaotic (Deterministic Chaos)0.12041.07963636363636E-060.11768.1690909090909E-070.19762.91037361818183E-060.3210186363636363.77815326545455E-05
+IMF_8.mat(1, 0.0000, 16)(100.00%, Deterministic)Chaotic (Deterministic Chaos)0.11240.11050.1955070.308967IMF_8.mat(10 H1, 0 H0; 0.0000; 15.30)(100.00%, Deterministic)9/10 Chaotic (Deterministic Chaos), 1/10 Deterministic Regular (1D Periodic / Trend)0.11181.10454545454545E-060.11000.0000008540.19751.18256168181818E-050.3128634545454550.000248198649872727
+IMF_9.mat(1, 0.0000, 6)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10750.10640.2073330.291368IMF_9.mat(10 H1, 0 H0; 0.0000; 6.80)(100.00%, Deterministic)1/10 Chaotic (Deterministic Chaos), 9/10 Deterministic Regular (1D Periodic / Trend)0.10755.36054545454545E-060.10634.46054545454546E-060.20063.41404026909091E-050.2557180.006895239864
+IMF_10.mat(1, 0.0000, 3)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10650.10560.206508-0.000007IMF_10.mat(9 H1, 0 H0; 0.0000; 3.44)(100.00%, Deterministic)9/9 Deterministic Regular (1D Periodic / Trend)0.18450.07226711690909090.09440.0007514127272727270.18580.001811226360254550.1316875454545450.00984815344967273
+IMF_frac_alea_1.mat(1, 0.0026, 4850)(0.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.9940.01450.0791370.131716
+residual.matN/A(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)00-0.000139-0.000022
+
+
+Origin Folderfrac_alea_EMD_2
+Signalrunstest (H; P; N_runs) [alpha = 0.05]detertest (DET; classification) [m = 6; tau = 1; epsilon = 0.0100]cor_dim classification [m_max = 8; tau = 1]H [m = 6; tau = 1]C [m = 6; tau = 1]LLE_FNN [MaxLag = 5; MaxDim = 6]raw_LP
+IMF_1.mat(1, 0.0000, 6776)(40.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.95470.10540.1086930.237269
+IMF_2.mat(1, 0.0000, 2774)(49.61%, Deterministic)Chaotic (Deterministic Chaos)0.63930.43870.1517070.365964
+IMF_3.mat(1, 0.0000, 1170)(85.19%, Deterministic)Chaotic (Deterministic Chaos)0.38580.34230.1450960.591919
+IMF_4.mat(1, 0.0000, 480)(96.05%, Deterministic)Chaotic (Deterministic Chaos)0.2470.22890.3338830.578233
+IMF_5.mat(1, 0.0000, 193)(97.84%, Deterministic)Chaotic (Deterministic Chaos)0.17190.16390.290690.442332
+IMF_6.mat(1, 0.0000, 79)(98.23%, Deterministic)Chaotic (Deterministic Chaos)0.13660.13210.2169480.33981
+IMF_7.mat(1, 0.0000, 35)(99.65%, Deterministic)Chaotic (Deterministic Chaos)0.11960.11680.1950160.323346
+IMF_8.mat(1, 0.0000, 16)(100.00%, Deterministic)Chaotic (Deterministic Chaos)0.11090.10910.1917830.306607
+IMF_9.mat(1, 0.0000, 7)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10930.10780.1981190.322973
+IMF_10.mat(1, 0.0000, 4)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10240.10150.2067470.160152
+
+Origin Folderfrac_alea_EMD_3
+Signalrunstest (H; P; N_runs) [alpha = 0.05]detertest (DET; classification) [m = 6; tau = 1; epsilon = 0.0100]cor_dim classification [m_max = 8; tau = 1]H [m = 6; tau = 1]C [m = 6; tau = 1]LLE_FNN [MaxLag = 5; MaxDim = 6]raw_LP
+
+IMF_1.mat(1, 0.0000, 6750)(33.33%, Random/Noisy)Chaotic (Deterministic Chaos)0.95520.10420.1109410.233192
+IMF_2.mat(1, 0.0000, 2752)(57.18%, Deterministic)Chaotic (Deterministic Chaos)0.64630.43890.1419330.377042
+IMF_3.mat(1, 0.0000, 1151)(83.30%, Deterministic)Chaotic (Deterministic Chaos)0.38640.34130.1477550.595484
+IMF_4.mat(1, 0.0000, 478)(96.58%, Deterministic)Chaotic (Deterministic Chaos)0.24590.2280.3364890.576455
+IMF_5.mat(1, 0.0000, 199)(97.74%, Deterministic)Chaotic (Deterministic Chaos)0.17430.16560.2832710.427864
+IMF_6.mat(1, 0.0000, 76)(98.51%, Deterministic)Chaotic (Deterministic Chaos)0.13620.13170.2140530.3423
+IMF_7.mat(1, 0.0000, 36)(99.71%, Deterministic)Chaotic (Deterministic Chaos)0.12080.11790.1981570.321096
+IMF_8.mat(1, 0.0000, 16)(99.96%, Deterministic)Chaotic (Deterministic Chaos)0.11230.11050.2013940.330852
+IMF_9.mat(1, 0.0000, 9)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10890.10750.2019540.269818
+IMF_10.mat(1, 0.0000, 4)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10480.1040.2073110.190485
+IMF_frac_alea_3.mat(0, 0.9761, 5003)(0.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.99510.01180.0818330.134247
+residual.matN/A(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.08650.08590.0954720.000198
+
+Origin Folderfrac_alea_EMD_4
+Signalrunstest (H; P; N_runs) [alpha = 0.05]detertest (DET; classification) [m = 6; tau = 1; epsilon = 0.0100]cor_dim classification [m_max = 8; tau = 1]H [m = 6; tau = 1]C [m = 6; tau = 1]LLE_FNN [MaxLag = 5; MaxDim = 6]raw_LP
+
+IMF_1.mat(1, 0.0000, 6758)(0.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.9510.11320.1105590.23958
+IMF_2.mat(1, 0.0000, 2729)(51.08%, Deterministic)Chaotic (Deterministic Chaos)0.64060.43920.1401470.37173
+IMF_3.mat(1, 0.0000, 1173)(86.69%, Deterministic)Chaotic (Deterministic Chaos)0.38440.34210.1440890.593744
+IMF_4.mat(1, 0.0000, 485)(96.99%, Deterministic)Chaotic (Deterministic Chaos)0.24790.22990.3370460.577996
+IMF_5.mat(1, 0.0000, 201)(97.88%, Deterministic)Chaotic (Deterministic Chaos)0.17470.16590.2865510.428674
+IMF_6.mat(1, 0.0000, 85)(98.28%, Deterministic)Chaotic (Deterministic Chaos)0.13860.13380.2185420.343849
+IMF_7.mat(1, 0.0000, 34)(99.05%, Deterministic)Chaotic (Deterministic Chaos)0.11990.11710.1978070.325494
+IMF_8.mat(1, 0.0000, 13)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.11010.10850.2015040.312055
+IMF_9.mat(1, 0.0000, 6)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10610.10510.2003240.315046
+IMF_10.mat(1, 0.0000, 3)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10650.10560.2069870.061411
+IMF_frac_alea_4.mat(0, 0.4295, 5041)(0.00%, Random/Noisy)Random / Stochastic Noise0.99420.0140.0803170.131298
+residual.matN/A(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.06280.06240.054083-0.000173
+
+Origin Folderfrac_alea_EMD_5
+Signalrunstest (H; P; N_runs) [alpha = 0.05]detertest (DET; classification) [m = 6; tau = 1; epsilon = 0.0100]cor_dim classification [m_max = 8; tau = 1]H [m = 6; tau = 1]C [m = 6; tau = 1]LLE_FNN [MaxLag = 5; MaxDim = 6]raw_LP
+
+IMF_1.mat(1, 0.0000, 6798)(0.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.95220.11130.1121540.238097
+IMF_2.mat(1, 0.0000, 2733)(43.28%, Deterministic)Chaotic (Deterministic Chaos)0.63740.44120.143610.372981
+IMF_3.mat(1, 0.0000, 1124)(83.13%, Deterministic)Chaotic (Deterministic Chaos)0.38060.33750.1480310.594522
+IMF_4.mat(1, 0.0000, 466)(96.68%, Deterministic)Chaotic (Deterministic Chaos)0.24380.22710.3376850.577603
+IMF_5.mat(1, 0.0000, 189)(97.75%, Deterministic)Chaotic (Deterministic Chaos)0.17020.16220.283750.424726
+IMF_6.mat(1, 0.0000, 81)(98.54%, Deterministic)Chaotic (Deterministic Chaos)0.13710.13250.2173860.33116
+IMF_7.mat(1, 0.0000, 32)(99.51%, Deterministic)Chaotic (Deterministic Chaos)0.12040.11760.200190.32285
+IMF_8.mat(1, 0.0000, 12)(100.00%, Deterministic)Chaotic (Deterministic Chaos)0.11080.10930.2008250.287128
+IMF_9.mat(1, 0.0000, 7)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10850.10720.2029020.312979
+IMF_10.mat(1, 0.0000, 2)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.1030.10220.146610.000026
+IMF_frac_alea_5.mat(0, 0.1707, 5070)(0.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.99510.01190.0789920.141292
+residual.matN/A(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.04230.0420.030464-0.000179
+
+Origin Folderfrac_alea_EMD_6
+Signalrunstest (H; P; N_runs) [alpha = 0.05]detertest (DET; classification) [m = 6; tau = 1; epsilon = 0.0100]cor_dim classification [m_max = 8; tau = 1]H [m = 6; tau = 1]C [m = 6; tau = 1]LLE_FNN [MaxLag = 5; MaxDim = 6]raw_LP
+
+IMF_1.mat(1, 0.0000, 6708)(30.77%, Random/Noisy)Chaotic (Deterministic Chaos)0.9550.10660.1035790.231425
+IMF_2.mat(1, 0.0000, 2728)(47.73%, Deterministic)Chaotic (Deterministic Chaos)0.6370.43910.144750.372214
+IMF_3.mat(1, 0.0000, 1164)(84.38%, Deterministic)Chaotic (Deterministic Chaos)0.3870.34280.1445240.589683
+IMF_4.mat(1, 0.0000, 485)(97.19%, Deterministic)Chaotic (Deterministic Chaos)0.24990.23110.3371790.582773
+IMF_5.mat(1, 0.0000, 207)(97.78%, Deterministic)Chaotic (Deterministic Chaos)0.17660.16750.2948820.445179
+IMF_6.mat(1, 0.0000, 92)(98.34%, Deterministic)Chaotic (Deterministic Chaos)0.14180.13660.2156410.338953
+IMF_7.mat(1, 0.0000, 41)(99.46%, Deterministic)Chaotic (Deterministic Chaos)0.12240.11930.1957310.32779
+IMF_8.mat(1, 0.0000, 16)(100.00%, Deterministic)Chaotic (Deterministic Chaos)0.11160.10980.196190.319197
+IMF_9.mat(1, 0.0000, 9)(100.00%, Deterministic)Chaotic (Deterministic Chaos)0.10890.10760.2025880.29614
+IMF_10.mat(1, 0.0000, 4)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.09870.09780.1858090.224517
+IMF_frac_alea_6.mat(0, 0.5687, 5030)(0.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.99440.01370.0694770.144861
+residual.matN/A(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)000.0001730.000088
+
+Origin Folderfrac_alea_EMD_7
+Signalrunstest (H; P; N_runs) [alpha = 0.05]detertest (DET; classification) [m = 6; tau = 1; epsilon = 0.0100]cor_dim classification [m_max = 8; tau = 1]H [m = 6; tau = 1]C [m = 6; tau = 1]LLE_FNN [MaxLag = 5; MaxDim = 6]raw_LP
+
+IMF_1.mat(1, 0.0000, 6785)(0.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.95320.10970.1105180.23778
+IMF_2.mat(1, 0.0000, 2769)(53.95%, Deterministic)Chaotic (Deterministic Chaos)0.64470.43890.1494720.364116
+IMF_3.mat(1, 0.0000, 1171)(85.27%, Deterministic)Chaotic (Deterministic Chaos)0.38650.34290.1430570.592464
+IMF_4.mat(1, 0.0000, 477)(96.26%, Deterministic)Chaotic (Deterministic Chaos)0.24740.22910.3339860.581089
+IMF_5.mat(1, 0.0000, 200)(97.82%, Deterministic)Chaotic (Deterministic Chaos)0.17520.16610.2781190.409656
+IMF_6.mat(1, 0.0000, 79)(98.54%, Deterministic)Chaotic (Deterministic Chaos)0.13630.13190.2105020.331739
+IMF_7.mat(1, 0.0000, 31)(99.52%, Deterministic)Chaotic (Deterministic Chaos)0.11850.1160.1989450.323029
+IMF_8.mat(1, 0.0000, 13)(100.00%, Deterministic)Chaotic (Deterministic Chaos)0.11090.10930.1981390.331759
+IMF_9.mat(1, 0.0000, 5)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10170.10080.1854620.182761
+IMF_10.mat(1, 0.0000, 3)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10070.09990.1976230.006494
+IMF_frac_alea_7.mat(0, 0.4295, 5041)(0.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.99490.01230.0793070.1374
+residual.matN/A(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)00-0.000126-0.000073
+
+
+Origin Folderfrac_alea_EMD_8
+Signalrunstest (H; P; N_runs) [alpha = 0.05]detertest (DET; classification) [m = 6; tau = 1; epsilon = 0.0100]cor_dim classification [m_max = 8; tau = 1]H [m = 6; tau = 1]C [m = 6; tau = 1]LLE_FNN [MaxLag = 5; MaxDim = 6]raw_LP
+
+IMF_1.mat(1, 0.0000, 6757)(15.38%, Random/Noisy)Chaotic (Deterministic Chaos)0.95440.10620.1114330.23234
+IMF_2.mat(1, 0.0000, 2705)(57.49%, Deterministic)Chaotic (Deterministic Chaos)0.6350.43790.1436980.372931
+IMF_3.mat(1, 0.0000, 1119)(84.25%, Deterministic)Chaotic (Deterministic Chaos)0.37780.33590.1476040.59727
+IMF_4.mat(1, 0.0000, 455)(96.56%, Deterministic)Chaotic (Deterministic Chaos)0.24250.22510.3363350.574824
+IMF_5.mat(1, 0.0000, 200)(97.83%, Deterministic)Chaotic (Deterministic Chaos)0.17520.16610.2816530.416761
+IMF_6.mat(1, 0.0000, 79)(98.37%, Deterministic)Chaotic (Deterministic Chaos)0.1360.13160.2155860.335915
+IMF_7.mat(1, 0.0000, 33)(99.70%, Deterministic)Chaotic (Deterministic Chaos)0.12010.11740.1952220.308539
+IMF_8.mat(1, 0.0000, 15)(100.00%, Deterministic)Chaotic (Deterministic Chaos)0.11160.10990.1977330.319732
+IMF_9.mat(1, 0.0000, 3)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10520.10450.2069730.03469
+IMF_frac_alea_8.mat(0, 0.6965, 5021)(0.00%, Random/Noisy)Deterministic Regular (Quasi-periodic)0.9950.0120.0697570.136823
+residual.matN/A(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)00-0.000012-0.000006
+
+
+Origin Folderfrac_alea_EMD_9
+Signalrunstest (H; P; N_runs) [alpha = 0.05]detertest (DET; classification) [m = 6; tau = 1; epsilon = 0.0100]cor_dim classification [m_max = 8; tau = 1]H [m = 6; tau = 1]C [m = 6; tau = 1]LLE_FNN [MaxLag = 5; MaxDim = 6]raw_LP
+
+IMF_1.mat(1, 0.0000, 6762)(0.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.95420.10770.1125450.234435
+IMF_2.mat(1, 0.0000, 2744)(50.16%, Deterministic)Chaotic (Deterministic Chaos)0.63840.43810.1431640.371258
+IMF_3.mat(1, 0.0000, 1128)(84.07%, Deterministic)Chaotic (Deterministic Chaos)0.38430.33920.1491290.591692
+IMF_4.mat(1, 0.0000, 476)(96.77%, Deterministic)Chaotic (Deterministic Chaos)0.24760.22930.3387990.583524
+IMF_5.mat(1, 0.0000, 203)(97.81%, Deterministic)Chaotic (Deterministic Chaos)0.1740.16580.2901210.431717
+IMF_6.mat(1, 0.0000, 83)(98.23%, Deterministic)Chaotic (Deterministic Chaos)0.13780.13310.2139560.341008
+IMF_7.mat(1, 0.0000, 39)(99.37%, Deterministic)Chaotic (Deterministic Chaos)0.12160.11870.198470.310566
+IMF_8.mat(1, 0.0000, 17)(100.00%, Deterministic)Chaotic (Deterministic Chaos)0.11280.11090.1940570.287664
+IMF_9.mat(1, 0.0000, 7)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10810.10690.2007320.250445
+IMF_10.mat(1, 0.0000, 4)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10350.10270.207640.19577
+IMF_frac_alea_9.mat(0, 0.5961, 4974)(0.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.99450.01330.0809470.130452
+residual.matN/A(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.09380.09310.111320.000233
+
+
+Origin Folderfrac_alea_EMD_10
+Signalrunstest (H; P; N_runs) [alpha = 0.05]detertest (DET; classification) [m = 6; tau = 1; epsilon = 0.0100]cor_dim classification [m_max = 8; tau = 1]H [m = 6; tau = 1]C [m = 6; tau = 1]LLE_FNN [MaxLag = 5; MaxDim = 6]raw_LP
+
+IMF_1.mat(1, 0.0000, 6781)(18.18%, Random/Noisy)Chaotic (Deterministic Chaos)0.95170.1120.1116320.234666
+IMF_2.mat(1, 0.0000, 2735)(52.39%, Deterministic)Chaotic (Deterministic Chaos)0.64250.43830.1431330.374524
+IMF_3.mat(1, 0.0000, 1111)(82.98%, Deterministic)Chaotic (Deterministic Chaos)0.37760.3350.0922960.600492
+IMF_4.mat(1, 0.0000, 457)(96.35%, Deterministic)Chaotic (Deterministic Chaos)0.24480.22630.3340660.57805
+IMF_5.mat(1, 0.0000, 193)(97.81%, Deterministic)Chaotic (Deterministic Chaos)0.17180.16340.2828120.428912
+IMF_6.mat(1, 0.0000, 85)(98.58%, Deterministic)Chaotic (Deterministic Chaos)0.13770.13320.2142610.335712
+IMF_7.mat(1, 0.0000, 37)(99.91%, Deterministic)Chaotic (Deterministic Chaos)0.12070.11780.1991910.320558
+IMF_8.mat(1, 0.0000, 19)(99.99%, Deterministic)Chaotic (Deterministic Chaos)0.11370.11170.1943120.306685
+IMF_9.mat(1, 0.0000, 9)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.1090.10760.1979280.26686
+IMF_10.mat(1, 0.0000, 4)(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.10350.10260.2016660.282407
+IMF_frac_alea_10.mat(0, 0.8493, 5011)(0.00%, Random/Noisy)Chaotic (Deterministic Chaos)0.99440.01360.068350.132069
+residual.matN/A(100.00%, Deterministic)Deterministic Regular (1D Periodic / Trend)0.09580.09510.138518-0.000112

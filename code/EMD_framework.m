@@ -63,7 +63,7 @@ tau_correlation_dim   = 1;
 fprintf('[Step 3/6] Computing Correlation Dimension (m_max = %d, tau = %d)...\n', ...
     m_max_correlation_dim, tau_correlation_dim);
 correlation_dimension_results = cor_dim_batch_v2(folder_input, m_max_correlation_dim, tau_correlation_dim);
-set(0, 'DefaultFigureVisible', 'on'); % Ensure figure visibility is active for HxC plot
+set(0, 'DefaultFigureVisible', 'off'); % Ensure figure visibility is active for HxC plot
 fprintf('[Step 3/6] Completed in %.2f s.\n\n', toc(step_timer));
 
 %% Step 4: Complexity-Entropy Plane Visualization (plot_multiple_HXC_cached.m)
