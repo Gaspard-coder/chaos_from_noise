@@ -1173,7 +1173,7 @@ After many tests, we offer the following framework to analyse the components of 
   )
 )
 
-== Statistical results for Atmospheric Noise
+== Statistical results for Atmospheric Noise  
 #figure(
   caption: [Average EMD analysis of `frac_alea_EMD`],
   table(

@@ -1,0 +1,15 @@
+Origin Folder,ruido_blanco_EMD_8
+Signal,runstest (H; P; N_runs) [alpha = 0.05],detertest (DET; classification) [m = 6; tau = 1; epsilon = 0.0100],cor_dim classification [m_max = 8; tau = 1],(H; C) [m = 6; tau = 1],LLE_FNN [MaxLag = 5; MaxDim = 6],raw_LP
+EMD_all.mat,"N/A","(NaN, Invalid Data)","Error: Data is not a 1D numeric vector","(0.3816, 0.2581)",0.157849,0.406951
+IMF_1.mat,"(1, 0.0000, 6828)","(20.69%, Random/Noisy)","Chaotic (Deterministic Chaos)","(0.9512, 0.1114)",0.110567,0.222306
+IMF_2.mat,"(1, 0.0000, 2785)","(48.07%, Deterministic)","Chaotic (Deterministic Chaos)","(0.6429, 0.4404)",0.141615,0.369542
+IMF_3.mat,"(1, 0.0000, 1157)","(85.83%, Deterministic)","Chaotic (Deterministic Chaos)","(0.3861, 0.3411)",0.145031,0.595824
+IMF_4.mat,"(1, 0.0000, 479)","(96.53%, Deterministic)","Chaotic (Deterministic Chaos)","(0.2459, 0.2285)",0.333281,0.575227
+IMF_5.mat,"(1, 0.0000, 209)","(97.81%, Deterministic)","Chaotic (Deterministic Chaos)","(0.1770, 0.1684)",0.285032,0.424560
+IMF_6.mat,"(1, 0.0000, 89)","(98.48%, Deterministic)","Chaotic (Deterministic Chaos)","(0.1416, 0.1365)",0.213256,0.329097
+IMF_7.mat,"(1, 0.0000, 37)","(99.52%, Deterministic)","Chaotic (Deterministic Chaos)","(0.1228, 0.1197)",0.197077,0.319311
+IMF_8.mat,"(1, 0.0000, 18)","(99.97%, Deterministic)","Chaotic (Deterministic Chaos)","(0.1130, 0.1111)",0.195454,0.312097
+IMF_9.mat,"(1, 0.0000, 7)","(100.00%, Deterministic)","Deterministic Regular (1D Periodic / Trend)","(0.1068, 0.1055)",0.198709,0.282337
+IMF_10.mat,"(1, 0.0000, 5)","(100.00%, Deterministic)","Deterministic Regular (1D Periodic / Trend)","(0.1069, 0.1060)",0.199758,0.234683
+IMF_ruido_blanco_8.mat,"(0, 0.5418, 4970)","(0.00%, Random/Noisy)","Chaotic (Deterministic Chaos)","(0.9947, 0.0127)",0.066680,0.139912
+residual.mat,"N/A","(100.00%, Deterministic)","Deterministic Regular (1D Periodic / Trend)","(0.0970, 0.0963)",0.157849,-0.000031
